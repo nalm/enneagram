@@ -113,10 +113,13 @@ section{margin-bottom:50px}
 .dlab{padding:14px; border-bottom:1px solid var(--line2); border-left:6px solid var(--c);
   display:flex; flex-direction:column; justify-content:center}
 .dlab b{font-size:16.5px; color:var(--ct)}
-.dlab span{font-size:12.5px; color:var(--ink3); margin-top:1px}
+.dlab em{font-style:normal; font-size:12.5px; color:var(--ink3); margin-top:2px}
+.en{font-weight:400; font-style:normal; color:var(--ink4); font-size:0.8em; margin-left:4px; white-space:nowrap}
+.dlab b .en{display:block; margin-left:0; font-size:11.5px; margin-top:1px}
+.dlab em .en{display:block; margin-left:0; font-size:10.5px}
 .dcell{padding:13px 15px; border-bottom:1px solid var(--line2); border-left:1px solid var(--line2)}
 .dirmx>div:nth-last-child(-n+4){border-bottom:none}
-.dtop{display:flex; align-items:baseline; gap:8px}
+.dtop{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap}
 .dnum{font-size:25px; font-weight:800; line-height:1; color:var(--ct)}
 .dtop b{font-size:14.5px}
 .dcell p{margin:5px 0 0; font-size:13.3px; color:var(--ink2); line-height:1.5}
@@ -197,7 +200,8 @@ footer b{color:var(--ink2)}
   .dh{display:none}
   .dlab{background:var(--tint); border:1px solid var(--line); border-left:6px solid var(--c);
     border-radius:8px 8px 0 0; margin-top:14px; padding:11px 14px; flex-direction:row; align-items:baseline; gap:9px}
-  .dlab span{margin-top:0}
+  .dlab em{margin-top:0}
+  .dlab b .en,.dlab em .en{display:inline; margin-left:4px}
   .dcell{border:1px solid var(--line); border-top:none; border-left:1px solid var(--line); background:var(--card)}
   .dirmx>div:nth-last-child(-n+4){border-bottom:1px solid var(--line)}
   .dcell:nth-of-type(4n+3)::before{content:"→ 외부로 표출"}
@@ -302,8 +306,8 @@ footer b{color:var(--ink2)}
 
 <section>
   <h2 class="sec">중심 × 방향성 — 같은 정서를 다루는 세 가지 방식</h2>
-  <p class="seclead">중심은 <b>어떤 정서를 쓰는가</b>를 정하고, 방향성은 <b>그 정서를 어디로 보내는가</b>를 정합니다. 이 둘의 곱이 아홉 유형입니다. 각 칸의 번호 옆 굵은 글씨는 널리 쓰이는 리소–허드슨 계열의 짧은 명칭입니다.</p>
-  <div class="dirmx"><div class="dh corner">중심 · 정서</div><div class="dh">외부로 표출<span>→ Externalized</span></div><div class="dh">내부로 억압<span>← Internalized</span></div><div class="dh">회피 · 마비<span>⊘ Repressed</span></div><div class="dlab gut"><b>장</b><span>분노</span></div><div class="dcell gut"><div class="dtop"><span class="dnum">8</span><b>도전가</b></div><p>분노를 외부 세계로 폭발시키며 통제하려 함</p></div><div class="dcell gut"><div class="dtop"><span class="dnum">1</span><b>개혁가</b></div><p>분노를 내면의 엄격한 기준으로 억누름</p></div><div class="dcell gut"><div class="dtop"><span class="dnum">9</span><b>평화주의자</b></div><p>분노 자체를 회피하고 평온을 유지하려 함</p></div><div class="dlab heart"><b>가슴</b><span>수치심</span></div><div class="dcell heart"><div class="dtop"><span class="dnum">2</span><b>조력자</b></div><p>수치심을 덮기 위해 타인에게 사랑을 구함</p></div><div class="dcell heart"><div class="dtop"><span class="dnum">4</span><b>개인주의자</b></div><p>수치심을 내면화하여 자신의 특별함·비애로 만듦</p></div><div class="dcell heart"><div class="dtop"><span class="dnum">3</span><b>성취자</b></div><p>수치심을 성공과 이미지로 가리려 함</p></div><div class="dlab head"><b>머리</b><span>두려움</span></div><div class="dcell head"><div class="dtop"><span class="dnum">7</span><b>열정가</b></div><p>두려움을 잊기 위해 외부의 즐거움을 쫓음</p></div><div class="dcell head"><div class="dtop"><span class="dnum">5</span><b>탐구자</b></div><p>두려움에서 벗어나고자 내면의 지식에 파고듦</p></div><div class="dcell head"><div class="dtop"><span class="dnum">6</span><b>충실가</b></div><p>두려움에 맞서면서도 권위에 의존하며 요동침</p></div></div>
+  <p class="seclead">중심은 <b>어떤 정서를 쓰는가</b>를 정하고, 방향성은 <b>그 정서를 어디로 보내는가</b>를 정합니다. 이 둘의 곱이 아홉 유형입니다. 각 칸의 번호 옆 굵은 글씨는 널리 쓰이는 리소–허드슨 계열의 짧은 명칭이며, 괄호 안은 그 영어 표기입니다.</p>
+  <div class="dirmx"><div class="dh corner">중심 · 정서</div><div class="dh">외부로 표출<span>→ Externalized</span></div><div class="dh">내부로 억압<span>← Internalized</span></div><div class="dh">회피 · 마비<span>⊘ Repressed</span></div><div class="dlab gut"><b>장<i class="en">(Gut)</i></b><em>분노<i class="en">(Anger)</i></em></div><div class="dcell gut"><div class="dtop"><span class="dnum">8</span><b>도전가<i class="en">(The Challenger)</i></b></div><p>분노를 외부 세계로 폭발시키며 통제하려 함</p></div><div class="dcell gut"><div class="dtop"><span class="dnum">1</span><b>개혁가<i class="en">(The Reformer)</i></b></div><p>분노를 내면의 엄격한 기준으로 억누름</p></div><div class="dcell gut"><div class="dtop"><span class="dnum">9</span><b>평화주의자<i class="en">(The Peacemaker)</i></b></div><p>분노 자체를 회피하고 평온을 유지하려 함</p></div><div class="dlab heart"><b>가슴<i class="en">(Heart)</i></b><em>수치심<i class="en">(Shame)</i></em></div><div class="dcell heart"><div class="dtop"><span class="dnum">2</span><b>조력자<i class="en">(The Helper)</i></b></div><p>수치심을 덮기 위해 타인에게 사랑을 구함</p></div><div class="dcell heart"><div class="dtop"><span class="dnum">4</span><b>개인주의자<i class="en">(The Individualist)</i></b></div><p>수치심을 내면화하여 자신의 특별함·비애로 만듦</p></div><div class="dcell heart"><div class="dtop"><span class="dnum">3</span><b>성취자<i class="en">(The Achiever)</i></b></div><p>수치심을 성공과 이미지로 가리려 함</p></div><div class="dlab head"><b>머리<i class="en">(Head)</i></b><em>두려움<i class="en">(Fear)</i></em></div><div class="dcell head"><div class="dtop"><span class="dnum">7</span><b>열정가<i class="en">(The Enthusiast)</i></b></div><p>두려움을 잊기 위해 외부의 즐거움을 쫓음</p></div><div class="dcell head"><div class="dtop"><span class="dnum">5</span><b>탐구자<i class="en">(The Investigator)</i></b></div><p>두려움에서 벗어나고자 내면의 지식에 파고듦</p></div><div class="dcell head"><div class="dtop"><span class="dnum">6</span><b>충실가<i class="en">(The Loyalist)</i></b></div><p>두려움에 맞서면서도 권위에 의존하며 요동침</p></div></div>
   <div class="dnote">
     <p><b>회피·마비 열은 3 · 6 · 9입니다.</b> 각 중심에서 그 정서와 가장 단절된 유형이자 도형의 삼각형 꼭짓점이며, 뒤에 나오는 대상관계 삼조의 <b>애착</b> 그룹과 정확히 같은 집합입니다.</p>
     <p><b>이 축은 중심하고만 직교합니다.</b> 중심마다 하나씩 대응하지만, 뒤의 세 축과는 어긋납니다 — 외부 표출 <b>8·2·7</b>과 자신감·주장 <b>3·7·8</b>은 7·8을 함께 갖고, 내부 억압 <b>1·4·5</b>와 논리·체제 <b>1·3·5</b>는 1·5를 함께 갖습니다. 따라서 유형을 확정하는 좌표계로는 쓸 수 없고, <b>중심 안에서 세 유형을 갈라 읽는 도구</b>로 쓰는 축입니다.</p>
