@@ -47,6 +47,14 @@ section{margin-bottom:48px}
 .ec p{margin:10px 0 0; font-size:14px; color:var(--ink2); line-height:1.6}
 .ec .ref{font-size:12.5px; color:var(--ink3); margin-top:8px; padding-top:8px; border-top:1px solid var(--line2)}
 
+/* 1차원 vs 2차원 비교 */
+.cmp{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px}
+.cmp figure{margin:0; background:var(--card); border:1px solid var(--line); border-radius:9px; padding:14px 16px 10px}
+.cmp figcaption{font-size:13.5px; font-weight:700; margin-bottom:6px; display:flex; align-items:center; gap:8px}
+.tagn{font-size:10.5px; font-weight:700; color:var(--ink3); background:var(--tint);
+  border:1px solid var(--line); border-radius:20px; padding:2px 9px}
+.tagn.on{color:#fff; background:var(--ink); border-color:var(--ink)}
+
 /* 사분면 주석 */
 .qn{margin-top:18px; background:var(--card); border:1px solid var(--line); border-radius:9px; padding:16px 19px}
 .qn p{margin:0; font-size:14px; color:var(--ink2); line-height:1.65}
@@ -156,45 +164,66 @@ footer b{color:var(--ink2)}
 
 <section>
   <h2 class="sec">왜 '독립된 두 축'인가</h2>
-  <p class="seclead">두 엔진을 하나의 연속선으로 보면 리소의 발달 수준(건강 1–3 / 평균 4–6 / 불건강 7–9)을 다시 이름 붙인 것에 그칩니다. 독립 축으로 두면 아래 사분면이 생기고, <b>대각선 위에 없는 두 칸</b>이 새로 설명됩니다.</p>
-  <svg viewBox="0 0 560 400" xmlns="http://www.w3.org/2000/svg" role="img" font-family="ui-sans-serif, system-ui, sans-serif">
-<title>접근 시스템과 회피 시스템을 독립 축으로 둔 사분면</title>
-<desc>가로축은 접근 시스템 강도, 세로축은 회피 시스템 강도. 네 사분면은 위축, 과열, 정체, 유연한 확장이며, 위축에서 유연한 확장으로 이어지는 대각선만이 기존 발달 수준이 설명하는 축이다.</desc>
-<defs><marker id="ax" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#75756d"/></marker></defs>
-<rect x="86" y="34" width="200" height="150" fill="#e8e4ee"/>
-<text x="186" y="68" text-anchor="middle" font-size="16" font-weight="800" fill="#1c1c1a">위축</text>
-<text x="186" y="86" text-anchor="middle" font-size="10.5" fill="#75756d">접근 낮음 · 회피 높음</text>
-<text x="186" y="114" text-anchor="middle" font-size="11" fill="#484842">방어만 작동한다. 기존 에니어그램이</text>
-<text x="186" y="130" text-anchor="middle" font-size="11" fill="#484842">주로 기술하는 영역</text>
-<rect x="286" y="34" width="200" height="150" fill="#f9e0d6"/>
-<text x="386" y="68" text-anchor="middle" font-size="16" font-weight="800" fill="#1c1c1a">과열</text>
-<text x="386" y="86" text-anchor="middle" font-size="10.5" fill="#75756d">접근 높음 · 회피 높음</text>
-<text x="386" y="114" text-anchor="middle" font-size="11" fill="#484842">성과는 나지만 강박과 소진이 따른다.</text>
-<text x="386" y="130" text-anchor="middle" font-size="11" fill="#484842">고성과자에게 가장 흔하다</text>
-<rect x="86" y="184" width="200" height="150" fill="#f0efec"/>
-<text x="186" y="218" text-anchor="middle" font-size="16" font-weight="800" fill="#1c1c1a">정체</text>
-<text x="186" y="236" text-anchor="middle" font-size="10.5" fill="#75756d">접근 낮음 · 회피 낮음</text>
-<text x="186" y="264" text-anchor="middle" font-size="11" fill="#484842">위협도 추진도 없다. 평온해</text>
-<text x="186" y="280" text-anchor="middle" font-size="11" fill="#484842">보이나 무기력하다</text>
-<rect x="286" y="184" width="200" height="150" fill="#e2efe6"/>
-<text x="386" y="218" text-anchor="middle" font-size="16" font-weight="800" fill="#1c1c1a">유연한 확장</text>
-<text x="386" y="236" text-anchor="middle" font-size="10.5" fill="#75756d">접근 높음 · 회피 낮음</text>
-<text x="386" y="264" text-anchor="middle" font-size="11" fill="#484842">자원을 쓰면서도 소진되지</text>
-<text x="386" y="280" text-anchor="middle" font-size="11" fill="#484842">않는다</text>
-<line x1="286" y1="34" x2="286" y2="334" stroke="#fff" stroke-width="3"/>
-<line x1="86" y1="184" x2="486" y2="184" stroke="#fff" stroke-width="3"/>
-<line x1="138" y1="152" x2="434" y2="216" stroke="#1c1c1a" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ax)" opacity="0.75"/>
-<text x="286.0" y="162.0" text-anchor="middle" font-size="11" font-weight="700" fill="#1c1c1a" transform="rotate(12.2 286.0 162.0)">기존 발달 수준이 설명하는 축</text>
-<line x1="86" y1="348" x2="494" y2="348" stroke="#75756d" stroke-width="1.4" marker-end="url(#ax)"/>
-<line x1="72" y1="334" x2="72" y2="26" stroke="#75756d" stroke-width="1.4" marker-end="url(#ax)"/>
-<text x="286" y="368" text-anchor="middle" font-size="12" font-weight="700" fill="#484842">접근 시스템 (BAS) 강도</text>
-<text x="56" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="#484842" transform="rotate(-90 56 184)">회피 시스템 (BIS) 강도</text>
+  <p class="seclead">기존 모형은 <b>한 줄</b>입니다. 불건강에서 건강으로 가는 하나의 척도이고, 여기에는 사실상 두 자리밖에 없습니다 — 방어가 강한 쪽과 방어가 풀린 쪽. 접근과 회피를 <b>각각 따로 재면</b> 줄이 격자로 바뀌고, 줄에 놓을 수 없던 두 상태가 자리를 얻습니다.</p>
+  <div class="cmp">
+    <figure>
+      <figcaption><span class="tagn">1차원</span>기존 발달 수준 — 한 줄</figcaption>
+      <svg viewBox="0 0 380 300" xmlns="http://www.w3.org/2000/svg" role="img" font-family="ui-sans-serif, system-ui, sans-serif">
+<title>기존 발달 수준은 한 줄이다</title>
+<desc>불건강에서 건강으로 이어지는 하나의 척도 위에 위축과 유연한 확장만 놓인다. 과열과 정체는 이 줄의 어디에 놓아야 할지 정할 수 없다.</desc>
+<defs><marker id="q1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#a3a29a"/></marker></defs>
+<rect x="40" y="72" width="300" height="12" rx="6" fill="#e6e3dd"/>
+<text x="40" y="104" font-size="11" fill="#75756d">불건강</text>
+<text x="340" y="104" text-anchor="end" font-size="11" fill="#75756d">건강</text>
+<circle cx="66" cy="78" r="8" fill="#e8e4ee" stroke="#6f628f" stroke-width="2.5"/>
+<text x="66" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="#6f628f">위축</text>
+<circle cx="314" cy="78" r="8" fill="#e2efe6" stroke="#3a8a5e" stroke-width="2.5"/>
+<text x="314" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="#3a8a5e">유연한 확장</text>
+<rect x="46" y="182" width="130" height="50" rx="7" fill="#f9e0d6" stroke="#c0663f" stroke-width="1.5"/>
+<text x="111" y="205" text-anchor="middle" font-size="13" font-weight="800" fill="#c0663f">과열</text>
+<text x="111" y="222" text-anchor="middle" font-size="10" fill="#75756d">접근·회피 모두 높음</text>
+<line x1="111" y1="178" x2="128" y2="116" stroke="#a3a29a" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#q1)"/>
+<text x="136" y="110" text-anchor="middle" font-size="19" font-weight="800" fill="#a3a29a">?</text>
+<rect x="204" y="182" width="130" height="50" rx="7" fill="#f0efec" stroke="#8a887f" stroke-width="1.5"/>
+<text x="269" y="205" text-anchor="middle" font-size="13" font-weight="800" fill="#8a887f">정체</text>
+<text x="269" y="222" text-anchor="middle" font-size="10" fill="#75756d">접근·회피 모두 낮음</text>
+<line x1="269" y1="178" x2="252" y2="116" stroke="#a3a29a" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#q1)"/>
+<text x="244" y="110" text-anchor="middle" font-size="19" font-weight="800" fill="#a3a29a">?</text>
+<text x="190" y="262" text-anchor="middle" font-size="11.5" font-weight="700" fill="#484842">이 두 상태는 줄 위에 놓을 자리가 없다</text>
 </svg>
+    </figure>
+    <figure>
+      <figcaption><span class="tagn on">2차원</span>두 축으로 분리 — 네 칸</figcaption>
+      <svg viewBox="0 0 380 300" xmlns="http://www.w3.org/2000/svg" role="img" font-family="ui-sans-serif, system-ui, sans-serif">
+<title>접근과 회피를 따로 재면 네 칸이 된다</title>
+<desc>가로축 접근 시스템, 세로축 회피 시스템. 위축, 과열, 정체, 유연한 확장이 각각 자기 칸을 갖는다.</desc>
+<defs><marker id="q2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#75756d"/></marker></defs>
+<rect x="62" y="28" width="145" height="100" fill="#e8e4ee"/>
+<text x="134.5" y="74" text-anchor="middle" font-size="14" font-weight="800" fill="#6f628f">위축</text>
+<text x="134.5" y="91" text-anchor="middle" font-size="10" fill="#75756d">접근 낮음 · 회피 높음</text>
+<rect x="207" y="28" width="145" height="100" fill="#f9e0d6"/>
+<text x="279.5" y="74" text-anchor="middle" font-size="14" font-weight="800" fill="#c0663f">과열</text>
+<text x="279.5" y="91" text-anchor="middle" font-size="10" fill="#75756d">접근 높음 · 회피 높음</text>
+<rect x="62" y="128" width="145" height="100" fill="#f0efec"/>
+<text x="134.5" y="174" text-anchor="middle" font-size="14" font-weight="800" fill="#8a887f">정체</text>
+<text x="134.5" y="191" text-anchor="middle" font-size="10" fill="#75756d">접근 낮음 · 회피 낮음</text>
+<rect x="207" y="128" width="145" height="100" fill="#e2efe6"/>
+<text x="279.5" y="174" text-anchor="middle" font-size="14" font-weight="800" fill="#3a8a5e">유연한 확장</text>
+<text x="279.5" y="191" text-anchor="middle" font-size="10" fill="#75756d">접근 높음 · 회피 낮음</text>
+<line x1="207" y1="28" x2="207" y2="228" stroke="#fff" stroke-width="3"/>
+<line x1="62" y1="128" x2="352" y2="128" stroke="#fff" stroke-width="3"/>
+<line x1="62" y1="244" x2="360" y2="244" stroke="#75756d" stroke-width="1.4" marker-end="url(#q2)"/>
+<line x1="48" y1="228" x2="48" y2="20" stroke="#75756d" stroke-width="1.4" marker-end="url(#q2)"/>
+<text x="207" y="264" text-anchor="middle" font-size="11.5" font-weight="700" fill="#484842">접근 시스템 (BAS)</text>
+<text x="32" y="128" text-anchor="middle" font-size="11.5" font-weight="700" fill="#484842" transform="rotate(-90 32 128)">회피 시스템 (BIS)</text>
+<text x="207" y="288" text-anchor="middle" font-size="11.5" font-weight="700" fill="#484842">네 상태가 각각 자기 칸을 갖는다</text>
+</svg>
+    </figure>
+  </div>
   <div class="qn">
-    <p><b>대각선(위축 → 유연한 확장)이 기존 발달 수준이 다루는 축입니다.</b> 그런데 현실에서 흔한 두 상태가 이 선 위에 없습니다.</p>
-    <p><b>과열</b> — 접근과 회피가 동시에 높습니다. 성과를 내면서 소진되는 사람은 '건강한지 불건강한지' 하나로 답할 수 없습니다. 단일 연속선 모형에서는 위치를 잡지 못합니다.</p>
-    <p><b>정체</b> — 둘 다 낮습니다. 방어할 것도 추구할 것도 없는 상태로, 평온과 구별해야 합니다.</p>
-    <p>이 두 칸을 설명할 수 있다는 것이 확장안의 실질적 기여입니다. 반대로 두 엔진을 연속선으로 되돌리면 이 기여가 사라집니다.</p>
+    <p><b>과열</b> — 성과를 내면서 동시에 소진되는 사람입니다. 한 줄 위에서는 '건강한 편'인지 '불건강한 편'인지 정할 수 없습니다. 접근도 높고 회피도 높기 때문입니다.</p>
+    <p><b>정체</b> — 방어할 것도 추구할 것도 없는 상태입니다. 한 줄에서는 평온(건강)과 구별되지 않지만, 두 축에서는 접근이 낮다는 점으로 갈립니다.</p>
+    <p>왼쪽 줄은 오른쪽 격자의 <b>한 대각선</b>(위축 ↔ 유연한 확장)에 해당합니다. 기존 발달 수준을 버리는 것이 아니라 그 안에 흡수하고, <b>나머지 두 칸이 확장분</b>입니다. 반대로 두 엔진을 다시 한 줄로 되돌리면 이 두 칸이 사라집니다.</p>
   </div>
 </section>
 
