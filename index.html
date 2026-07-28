@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>에니어그램 한 장 정리 — 중심·유형·분류축·날개·화살표·본능</title>
+<style>
+:root{
+  /* 3원색 준용 — 문서의 원소 이미지에 따라 배정
+     가슴중심 "불의 이미지" → 빨강 / 머리중심 "공기와 같은 자유로움" → 노랑 / 남은 장중심 → 파랑 */
+  --gut:#1B4FC4;   --gut-t:#1B4FC4;   --gut-on:#fff;
+  --heart:#D42A2A; --heart-t:#D42A2A; --heart-on:#fff;
+  --head:#E5BF00;  --head-t:#907C0A;  --head-on:#1c1c1a;
+  /* 도형은 무채색으로 두어 중심 색과 경쟁하지 않게 함 */
+  --tri:#33332E; --hex:#6E6A62;
+  --down:#A02182; --up:#1B7F4B;
+  --ink:#1c1c1a; --ink2:#484842; --ink3:#75756d; --ink4:#a3a29a;
+  --line:#d8d4cc; --line2:#eae7e1; --paper:#fbf9f6; --card:#ffffff; --tint:#f5f2ed;
+}
+*{box-sizing:border-box}
+body{margin:0 auto; max-width:1500px; padding:40px 34px 80px; background:var(--paper); color:var(--ink);
+  font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",ui-sans-serif,system-ui,sans-serif;
+  font-size:15px; line-height:1.6; -webkit-font-smoothing:antialiased; text-size-adjust:100%}
+svg{display:block}
+.gut{--c:var(--gut); --ct:var(--gut-t); --on:var(--gut-on)}
+.heart{--c:var(--heart); --ct:var(--heart-t); --on:var(--heart-on)}
+.head{--c:var(--head); --ct:var(--head-t); --on:var(--head-on)}
+
+.top{border-bottom:3px solid var(--ink); padding-bottom:18px; margin-bottom:30px}
+h1{font-size:33px; margin:0 0 8px; letter-spacing:-0.03em}
+.tagline{font-size:16px; color:var(--ink2); margin:0}
+
+.hero{display:grid; grid-template-columns:minmax(360px,1fr) minmax(300px,420px); gap:34px; align-items:center; margin-bottom:46px}
+.hero>svg{width:100%; height:auto}
+.geo h2{font-size:20px; margin:0 0 14px}
+.geo dl{margin:0; display:grid; gap:14px}
+.geo dt{font-weight:700; font-size:15.5px; display:flex; align-items:baseline; gap:8px}
+.geo dt em{font-style:normal; font-weight:400; font-size:13px; color:var(--ink3); font-variant-numeric:tabular-nums}
+.geo dd{margin:2px 0 0; font-size:14px; color:var(--ink2); line-height:1.58}
+.bar{display:inline-block; width:26px; height:4px; border-radius:2px; flex:none; margin-bottom:3px}
+.bar.dash{height:3px; border-radius:0; background:repeating-linear-gradient(90deg,var(--ink4) 0 6px,transparent 6px 11px)}
+.cyc{margin-top:20px; padding:14px 16px; background:var(--tint); border-radius:7px; font-size:14px; line-height:1.9}
+.cyc b{display:inline-block; min-width:52px; font-size:12.5px; color:var(--ink3)}
+.cyc code{font-family:inherit; font-weight:700; font-variant-numeric:tabular-nums}
+.cyc .d code{color:var(--down)} .cyc .u code{color:var(--up)}
+
+h2.sec{font-size:22px; margin:0 0 4px; letter-spacing:-0.02em}
+p.seclead{margin:0 0 18px; font-size:14.5px; color:var(--ink2); max-width:105ch}
+section{margin-bottom:50px}
+
+.centers{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px}
+.ccard{background:var(--card); border:1px solid var(--line); border-top:5px solid var(--c); border-radius:8px; padding:16px 18px 18px}
+.cch{display:flex; align-items:baseline; justify-content:space-between; gap:10px}
+.cch b{font-size:19px; color:var(--ct)}
+.cnums{font-size:19px; font-weight:800; color:var(--ct); font-variant-numeric:tabular-nums; letter-spacing:0.04em}
+.emo{margin:8px 0 0; font-size:16px; font-weight:700; display:flex; align-items:baseline; gap:9px}
+.emo em{font-style:normal; font-weight:600; font-size:12.5px; color:var(--on); background:var(--c); padding:2px 8px; border-radius:20px}
+.cbody{margin:6px 0 0; font-size:13px; color:var(--ink3)}
+.cdesc{margin:8px 0 0; font-size:14px; color:var(--ink2); line-height:1.55}
+
+.types{display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:16px}
+.card{background:var(--card); border:1px solid var(--line); border-left:6px solid var(--c); border-radius:8px; padding:15px 17px 17px}
+.ch{display:flex; align-items:flex-start; gap:11px}
+.cnum{font-size:40px; font-weight:800; line-height:0.9; color:var(--ct); flex:none}
+.cn{flex:1; min-width:0}
+.cn b{display:block; font-size:15.5px; line-height:1.35}
+.badges{display:flex; flex-wrap:wrap; gap:5px; margin-top:5px}
+.badges i{font-style:normal; font-size:11.5px; color:var(--ink2); background:var(--tint); border:1px solid var(--line2); padding:1px 7px; border-radius:20px}
+.mini{width:74px; height:74px; flex:none; margin-top:-2px}
+.fix{margin:12px 0 0; font-size:14px; color:var(--ink2); line-height:1.5}
+.k{display:block; font-size:11px; font-weight:700; letter-spacing:0.05em; color:var(--ink4); margin-bottom:3px}
+.two{display:grid; gap:11px; margin-top:12px; padding-top:12px; border-top:1px solid var(--line2)}
+.wingbox div,.arrbox div{font-size:13.5px; line-height:1.5; color:var(--ink2)}
+.wingbox div+div,.arrbox div+div{margin-top:3px}
+.wingbox b{color:var(--ink); font-variant-numeric:tabular-nums}
+.wingbox em{font-style:normal; color:var(--ink3); font-size:12.5px}
+.ar{font-weight:700; font-variant-numeric:tabular-nums; margin-right:5px}
+.arrbox .dn .ar{color:var(--down)} .arrbox .up .ar{color:var(--up)}
+.arrbox .dn .ar::before{content:"↓ "} .arrbox .up .ar::before{content:"↑ "}
+
+.lgd{font-weight:700; white-space:nowrap}
+.lgd.dn{color:var(--down)} .lgd.up{color:var(--up)}
+
+/* 세 개의 분류 축 */
+.axis{margin-bottom:30px}
+.axhead{border-left:5px solid var(--ink); padding-left:13px; margin-bottom:14px}
+.axhead h3{margin:0; font-size:19px; letter-spacing:-0.01em}
+.axq{margin:2px 0 0; font-size:14.5px; color:var(--ink2)}
+.axdesc{margin:6px 0 0; font-size:13.5px; color:var(--ink3); line-height:1.55; max-width:100ch}
+.acards{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:15px}
+.acard{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:15px 17px 17px}
+.ah{display:flex; align-items:baseline; justify-content:space-between; gap:10px}
+.ah b{font-size:17px}
+.anums{font-size:17px; font-weight:800; color:var(--ink3); font-variant-numeric:tabular-nums; letter-spacing:0.04em}
+.atag{margin:4px 0 0; font-size:12.5px; font-weight:600; color:#fff; background:var(--ink3); display:inline-block; padding:2px 9px; border-radius:20px}
+.adesc{margin:9px 0 0; font-size:13.8px; color:var(--ink2); line-height:1.55}
+.split{margin-top:12px; padding-top:11px; border-top:1px solid var(--line2)}
+.split>div{font-size:13.3px; color:var(--ink2); line-height:1.5}
+.split>div+div{margin-top:3px}
+.sn{display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:50%;
+  background:var(--tint); border:1px solid var(--line); font-size:12px; font-weight:800; color:var(--ink); margin-right:7px}
+.note{margin:11px 0 0; font-size:12.8px; color:var(--ink3); background:var(--tint); padding:7px 10px; border-radius:5px; line-height:1.5}
+.task{margin:9px 0 0; font-size:13.3px; color:var(--up); line-height:1.5}
+.task .k{color:var(--ink4)}
+
+
+/* 중심 × 방향성 행렬 */
+.dirmx{display:grid; grid-template-columns:minmax(112px,0.75fr) repeat(3,minmax(200px,2fr));
+  background:var(--card); border:1px solid var(--line); border-radius:9px; overflow:hidden}
+.dh{padding:11px 14px; background:var(--tint); border-bottom:1.5px solid var(--line); font-size:13.5px; font-weight:700}
+.dh span{display:block; font-weight:400; font-size:11.5px; color:var(--ink3); margin-top:1px}
+.dh.corner{background:var(--tint)}
+.dlab{padding:14px; border-bottom:1px solid var(--line2); border-left:6px solid var(--c);
+  display:flex; flex-direction:column; justify-content:center}
+.dlab b{font-size:16.5px; color:var(--ct)}
+.dlab span{font-size:12.5px; color:var(--ink3); margin-top:1px}
+.dcell{padding:13px 15px; border-bottom:1px solid var(--line2); border-left:1px solid var(--line2)}
+.dirmx>div:nth-last-child(-n+4){border-bottom:none}
+.dtop{display:flex; align-items:baseline; gap:8px}
+.dnum{font-size:25px; font-weight:800; line-height:1; color:var(--ct)}
+.dtop b{font-size:14.5px}
+.dcell p{margin:5px 0 0; font-size:13.3px; color:var(--ink2); line-height:1.5}
+.dnote{margin:16px 0 0; padding:14px 17px; background:var(--tint); border-radius:8px; font-size:13.5px;
+  color:var(--ink2); line-height:1.65}
+.dnote p{margin:0} .dnote p+p{margin-top:9px}
+.dnote b{color:var(--ink)}
+
+/* 3×3 격자 */
+.latwrap{display:grid; grid-template-columns:minmax(280px,340px) 1fr; gap:26px; align-items:start}
+.agmain{display:grid; grid-template-columns:auto repeat(3,minmax(0,1fr)); gap:6px}
+.agmain .hd{font-size:12px; font-weight:600; color:var(--ink3); align-self:end; padding-bottom:3px; text-align:center; line-height:1.3}
+.agmain .rh{font-size:12.5px; font-weight:600; color:var(--ink2); align-self:center; text-align:right; padding-right:8px; white-space:nowrap}
+.gcell{aspect-ratio:1; border-radius:8px; display:flex; align-items:center; justify-content:center;
+  font-size:27px; font-weight:800; color:var(--on); background:var(--c)}
+.panels{display:grid; grid-template-columns:repeat(auto-fit,minmax(158px,1fr)); gap:14px}
+.pan{border:1px solid var(--line); border-radius:9px; padding:12px 13px 13px; background:var(--card)}
+.pan h4{margin:0 0 2px; font-size:13.5px}
+.pan p{margin:0 0 10px; font-size:11.5px; color:var(--ink3); line-height:1.4}
+.pgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:4px; width:auto; height:auto; margin:0}
+.pgrid div{aspect-ratio:1; border-radius:5px; display:flex; align-items:center; justify-content:center;
+  font-size:14.5px; font-weight:700; color:#3a3a35}
+.a{background:#d9e2f8} .b{background:#f9dada} .c{background:#f6edbb}
+.pleg{margin:9px 0 0 !important; font-size:11px; line-height:1.45}
+.gridcap{margin:20px 0 0; font-size:14px; color:var(--ink2); line-height:1.6}
+
+.proc{display:grid; grid-template-columns:1fr minmax(280px,400px); gap:20px; margin-top:24px}
+.steps,.warn{background:var(--card); border:1px solid var(--line); border-radius:9px; padding:16px 19px 18px}
+.warn{background:var(--tint)}
+.steps h4,.warn h4{margin:0 0 10px; font-size:16px}
+.steps ol{margin:0; padding-left:20px}
+.steps li{font-size:14px; color:var(--ink2); line-height:1.6}
+.steps li+li{margin-top:7px}
+.narrow{color:var(--ink4); font-size:12.5px; white-space:nowrap}
+.ex{margin:13px 0 0; font-size:13.3px; color:var(--ink2); line-height:1.6; padding-top:12px; border-top:1px solid var(--line2)}
+.warn p{margin:0; font-size:13.3px; color:var(--ink2); line-height:1.6}
+.warn p+p{margin-top:11px}
+
+.inst{background:var(--card); border:1px solid var(--line); border-radius:8px; overflow:hidden}
+.ihead,.irow{display:grid; grid-template-columns:minmax(118px,1fr) repeat(3,minmax(150px,2.1fr))}
+.ihead{background:var(--tint); border-bottom:1.5px solid var(--line)}
+.ihead>div{padding:9px 13px; font-size:13px; font-weight:700}
+.ihead>div small{display:block; font-weight:400; font-size:11px; color:var(--ink3); margin-top:1px}
+.irow{border-bottom:1px solid var(--line2)}
+.irow:last-child{border-bottom:none}
+.ilab{padding:11px 13px; border-left:5px solid var(--c); display:flex; align-items:center; gap:8px; font-size:13.5px; font-weight:600}
+.inum{font-size:22px; font-weight:800; color:var(--ct)}
+.icell{padding:11px 13px; border-left:1px solid var(--line2)}
+.icell b{font-size:14.5px}
+.icell span{display:block; font-size:12.5px; color:var(--ink3); margin-top:1px; line-height:1.45}
+.icell.ct{background:#f4f1eb}
+.ctr{font-weight:700; margin-right:4px; color:var(--ink)}
+
+footer{border-top:1px solid var(--line); padding-top:20px; font-size:13.5px; color:var(--ink3); line-height:1.75}
+footer h3{font-size:15px; color:var(--ink); margin:0 0 8px}
+footer ul{margin:0; padding-left:19px} footer li+li{margin-top:7px}
+footer b{color:var(--ink2)}
+
+@media (max-width:1000px){
+  .latwrap{grid-template-columns:1fr; gap:22px}
+  .agmain{max-width:400px}
+  .proc{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  body{padding:24px 16px 56px}
+  h1{font-size:26px} .tagline{font-size:15px}
+  .hero{grid-template-columns:1fr; gap:24px}
+  .ihead{display:none}
+  .irow{grid-template-columns:1fr; border-bottom:none; margin-bottom:14px; border:1px solid var(--line); border-radius:8px; overflow:hidden}
+  .icell{border-left:none; border-top:1px solid var(--line2)}
+  .icell::before{display:block; font-size:11px; font-weight:700; color:var(--ink4); letter-spacing:0.04em; margin-bottom:2px}
+  .icell:nth-of-type(2)::before{content:"자기보존적"}
+  .icell:nth-of-type(3)::before{content:"사회적"}
+  .icell:nth-of-type(4)::before{content:"성적"}
+  .ilab{background:var(--tint); border-left:6px solid var(--c)}
+  .narrow{display:block; white-space:normal}
+  .dirmx{grid-template-columns:1fr; border:none; background:transparent}
+  .dh{display:none}
+  .dlab{background:var(--tint); border:1px solid var(--line); border-left:6px solid var(--c);
+    border-radius:8px 8px 0 0; margin-top:14px; padding:11px 14px; flex-direction:row; align-items:baseline; gap:9px}
+  .dlab span{margin-top:0}
+  .dcell{border:1px solid var(--line); border-top:none; border-left:1px solid var(--line); background:var(--card)}
+  .dirmx>div:nth-last-child(-n+4){border-bottom:1px solid var(--line)}
+  .dcell:nth-of-type(4n+3)::before{content:"→ 외부로 표출"}
+  .dcell:nth-of-type(4n)::before{content:"← 내부로 억압"}
+  .dcell:nth-of-type(4n+1)::before{content:"⊘ 회피 · 마비"}
+  .dcell::before{display:block; font-size:11px; font-weight:700; color:var(--ink4); margin-bottom:4px}
+  .dirmx>div:last-child{border-radius:0 0 8px 8px}
+
+}
+@media print{
+  @page{size:A2 portrait; margin:12mm}
+  body{max-width:none; padding:0; font-size:10.5px; background:#fff}
+  h1{font-size:24px} h2.sec{font-size:16px} .axhead h3{font-size:14px} .cnum{font-size:30px}
+  section{margin-bottom:26px}
+  .card,.ccard,.acard,.pan,.steps,.warn,.inst,.axis{page-break-inside:avoid}
+}
+
+
+  /* 사이트 내비게이션 */
+  .sitenav{display:flex; flex-wrap:wrap; gap:7px; margin:0 0 24px; padding-bottom:15px; border-bottom:1px solid var(--line)}
+  .sitenav a{font-size:13.5px; font-weight:600; text-decoration:none; color:var(--ink3);
+    padding:6px 14px; border-radius:20px; border:1px solid var(--line); background:#fff}
+  .sitenav a:hover{color:var(--ink); border-color:var(--ink3)}
+  .sitenav a.on{color:#fff; background:var(--ink); border-color:var(--ink)}
+  @media print{.sitenav{display:none}}
+</style>
+</head>
+<body>
+
+
+<nav class="sitenav"><a href="index.html" class="on">인포그래픽 한 장</a><a href="table.html">유형 종합표</a></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="mD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--down)"/></marker>
+<marker id="mU" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--up)"/></marker>
+</defs></svg>
+
+<div class="top">
+  <h1>에니어그램 한 장 정리</h1>
+  <p class="tagline">세 힘의 중심 × 세 방향 · 아홉 유형 · 서로 직교하는 분류 축 넷 · 날개 18 · 화살표 18 · 본능 하위유형 27</p>
+</div>
+
+<section class="hero">
+<svg viewBox="0 0 600 445" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="에니어그램 도형">
+<title>에니어그램 도형 — 원, 3-6-9 삼각형, 1-4-2-8-5-7 헥사드, 세 힘의 중심</title>
+<defs>
+<marker id="mT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--tri)"/></marker>
+<marker id="mH" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--hex)"/></marker>
+</defs>
+<path d="M143.1,132.0 A185,185 0 0 1 456.9,132.0" fill="none" stroke="var(--gut)" stroke-width="8" stroke-linecap="round"/>
+<text x="300" y="15" text-anchor="middle" font-size="14" font-weight="700" fill="var(--gut-t)">장중심</text>
+<text x="300" y="30" text-anchor="middle" font-size="11.5" fill="var(--ink3)">분노</text>
+<path d="M463.3,143.1 A185,185 0 0 1 306.5,414.9" fill="none" stroke="var(--heart)" stroke-width="8" stroke-linecap="round"/>
+<text x="504" y="344" text-anchor="middle" font-size="14" font-weight="700" fill="var(--heart-t)">가슴중심</text>
+<text x="504" y="359" text-anchor="middle" font-size="11.5" fill="var(--ink3)">수치심</text>
+<path d="M293.5,414.9 A185,185 0 0 1 136.7,143.1" fill="none" stroke="var(--head)" stroke-width="8" stroke-linecap="round"/>
+<text x="96" y="345" text-anchor="middle" font-size="14" font-weight="700" fill="var(--head-t)">머리중심</text>
+<text x="96" y="360" text-anchor="middle" font-size="11.5" fill="var(--ink3)">두려움</text>
+<line x1="300" y1="72" x2="300" y2="392" stroke="var(--ink4)" stroke-width="1.4" stroke-dasharray="6 6" opacity="0.6"/>
+<circle cx="300" cy="230" r="140" fill="none" stroke="var(--line)" stroke-width="2"/>
+<line x1="295.5" y1="97.8" x2="186.3" y2="287.0" stroke="var(--tri)" stroke-width="3.1" marker-end="url(#mT)"/>
+<line x1="187.8" y1="300.0" x2="406.2" y2="300.0" stroke="var(--tri)" stroke-width="3.1" marker-end="url(#mT)"/>
+<line x1="416.7" y1="292.2" x2="307.5" y2="103.0" stroke="var(--tri)" stroke-width="3.1" marker-end="url(#mT)"/>
+<line x1="388.4" y1="131.6" x2="350.5" y2="346.8" stroke="var(--hex)" stroke-width="2.1" marker-end="url(#mH)"/>
+<line x1="352.4" y1="353.8" x2="430.4" y2="218.7" stroke="var(--hex)" stroke-width="2.1" marker-end="url(#mH)"/>
+<line x1="429.4" y1="202.6" x2="224.1" y2="127.9" stroke="var(--hex)" stroke-width="2.1" marker-end="url(#mH)"/>
+<line x1="211.6" y1="131.6" x2="249.5" y2="346.8" stroke="var(--hex)" stroke-width="2.1" marker-end="url(#mH)"/>
+<line x1="247.6" y1="353.8" x2="169.6" y2="218.7" stroke="var(--hex)" stroke-width="2.1" marker-end="url(#mH)"/>
+<line x1="170.6" y1="202.6" x2="375.9" y2="127.9" stroke="var(--hex)" stroke-width="2.1" marker-end="url(#mH)"/>
+<circle cx="390.0" cy="122.8" r="7.5" fill="#fff" stroke="var(--gut-t)" stroke-width="3"/>
+<text x="405" y="112" text-anchor="middle" font-size="21" font-weight="800" fill="var(--gut-t)">1</text>
+<circle cx="437.9" cy="205.7" r="7.5" fill="#fff" stroke="var(--heart-t)" stroke-width="3"/>
+<text x="461" y="209" text-anchor="middle" font-size="21" font-weight="800" fill="var(--heart-t)">2</text>
+<circle cx="421.2" cy="300.0" r="7.5" fill="#fff" stroke="var(--heart-t)" stroke-width="3"/>
+<text x="441" y="318" text-anchor="middle" font-size="21" font-weight="800" fill="var(--heart-t)">3</text>
+<circle cx="347.9" cy="361.6" r="7.5" fill="#fff" stroke="var(--heart-t)" stroke-width="3"/>
+<text x="356" y="390" text-anchor="middle" font-size="21" font-weight="800" fill="var(--heart-t)">4</text>
+<circle cx="252.1" cy="361.6" r="7.5" fill="#fff" stroke="var(--head-t)" stroke-width="3"/>
+<text x="244" y="390" text-anchor="middle" font-size="21" font-weight="800" fill="var(--head-t)">5</text>
+<circle cx="178.8" cy="300.0" r="7.5" fill="#fff" stroke="var(--head-t)" stroke-width="3"/>
+<text x="159" y="319" text-anchor="middle" font-size="21" font-weight="800" fill="var(--head-t)">6</text>
+<circle cx="162.1" cy="205.7" r="7.5" fill="#fff" stroke="var(--head-t)" stroke-width="3"/>
+<text x="139" y="209" text-anchor="middle" font-size="21" font-weight="800" fill="var(--head-t)">7</text>
+<circle cx="210.0" cy="122.8" r="7.5" fill="#fff" stroke="var(--gut-t)" stroke-width="3"/>
+<text x="195" y="112" text-anchor="middle" font-size="21" font-weight="800" fill="var(--gut-t)">8</text>
+<circle cx="300.0" cy="90.0" r="7.5" fill="#fff" stroke="var(--gut-t)" stroke-width="3"/>
+<text x="300" y="74" text-anchor="middle" font-size="21" font-weight="800" fill="var(--gut-t)">9</text>
+</svg>
+  <div class="geo">
+    <h2>도형은 세 요소의 중첩</h2>
+    <dl>
+      <div><dt><span class="bar" style="background:var(--line)"></span>원<em>아홉 점을 40°씩 등분</em></dt>
+        <dd>전체성. 점 9가 정점에 오고 번호는 시계 방향으로 증가한다.</dd></div>
+      <div><dt><span class="bar" style="background:var(--tri)"></span>삼각형 3·6·9<em>세 변 모두 120°</em></dt>
+        <dd>각 중심의 핵심 유형이자 그 정서와 가장 단절된 유형. 양 날개가 모두 자기 중심 안에 있어 다른 중심과 접하지 않는다.</dd></div>
+      <div><dt><span class="bar" style="background:var(--hex)"></span>헥사드 1·4·2·8·5·7<em>120° 네 변 + 80° 두 변</em></dt>
+        <dd>여섯 유형을 잇는 하나의 닫힌 고리. 현의 길이가 두 종류라 유형마다 화살표 상대까지의 거리가 다르다.</dd></div>
+      <div><dt><span class="bar dash"></span>대칭축<em>9번을 지나는 수직선</em></dt>
+        <dd>이 도형의 유일한 대칭(1↔8, 2↔7, 3↔6, 4↔5). 회전대칭은 없다. 두 도형은 화살표로 연결되지 않으므로, 삼각형과 헥사드를 잇는 것은 <b>날개뿐</b>이다.</dd></div>
+    </dl>
+    <div class="cyc">
+      <div class="d"><b>퇴화 ↓</b><code>1→4→2→8→5→7→1</code> · <code>3→9→6→3</code></div>
+      <div class="u"><b>성장 ↑</b><code>1→7→5→8→2→4→1</code> · <code>3→6→9→3</code></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec">힘의 중심</h2>
+  <p class="seclead">무의식적으로 에너지를 취하는 근원. 본질은 세 힘을 균형 있게 쓰지만 성격에 굴절되어 한 곳에 집착하게 된다.</p>
+  <div class="centers"><article class="ccard gut"><div class="cch"><b>장중심</b><span class="cnums">8 · 9 · 1</span></div><p class="emo">분노<em>힘의 리더</em></p><p class="cbody">무게중심 — 장과 소화기관</p><p class="cdesc">현실에 대한 저항 유지, 힘과 정의에 관심, 단도직입적이고 자기 영토를 주장</p></article><article class="ccard heart"><div class="cch"><b>가슴중심</b><span class="cnums">2 · 3 · 4</span></div><p class="emo">수치심<em>관계의 리더</em></p><p class="cbody">무게중심 — 심장과 순환기</p><p class="cdesc">관심이 타인과의 관계에 집중, 애정욕구가 강하고 우호·적대를 살핀다</p></article><article class="ccard head"><div class="cch"><b>머리중심</b><span class="cnums">5 · 6 · 7</span></div><p class="emo">두려움<em>비전의 리더</em></p><p class="cbody">무게중심 — 뇌와 신경계</p><p class="cdesc">떨어져서 전반적 상황을 파악, 자료·정보·규범을 중시하고 미래를 의심</p></article></div>
+</section>
+
+<section>
+  <h2 class="sec">중심 × 방향성 — 같은 정서를 다루는 세 가지 방식</h2>
+  <p class="seclead">중심은 <b>어떤 정서를 쓰는가</b>를 정하고, 방향성은 <b>그 정서를 어디로 보내는가</b>를 정합니다. 이 둘의 곱이 아홉 유형입니다. 괄호 안은 널리 쓰이는 리소–허드슨 계열의 짧은 명칭입니다.</p>
+  <div class="dirmx"><div class="dh corner">중심 · 정서</div><div class="dh">외부로 표출<span>→ Externalized</span></div><div class="dh">내부로 억압<span>← Internalized</span></div><div class="dh">회피 · 마비<span>⊘ Repressed</span></div><div class="dlab gut"><b>장</b><span>분노</span></div><div class="dcell gut"><div class="dtop"><span class="dnum">8</span><b>도전가</b></div><p>분노를 외부 세계로 폭발시키며 통제하려 함</p></div><div class="dcell gut"><div class="dtop"><span class="dnum">1</span><b>개혁가</b></div><p>분노를 내면의 엄격한 기준으로 억누름</p></div><div class="dcell gut"><div class="dtop"><span class="dnum">9</span><b>평화주의자</b></div><p>분노 자체를 회피하고 평온을 유지하려 함</p></div><div class="dlab heart"><b>가슴</b><span>수치심</span></div><div class="dcell heart"><div class="dtop"><span class="dnum">2</span><b>조력자</b></div><p>수치심을 덮기 위해 타인에게 사랑을 구함</p></div><div class="dcell heart"><div class="dtop"><span class="dnum">4</span><b>개인주의자</b></div><p>수치심을 내면화하여 자신의 특별함·비애로 만듦</p></div><div class="dcell heart"><div class="dtop"><span class="dnum">3</span><b>성취자</b></div><p>수치심을 성공과 이미지로 가리려 함</p></div><div class="dlab head"><b>머리</b><span>두려움</span></div><div class="dcell head"><div class="dtop"><span class="dnum">7</span><b>열정가</b></div><p>두려움을 잊기 위해 외부의 즐거움을 쫓음</p></div><div class="dcell head"><div class="dtop"><span class="dnum">5</span><b>탐구자</b></div><p>두려움에서 벗어나고자 내면의 지식에 파고듦</p></div><div class="dcell head"><div class="dtop"><span class="dnum">6</span><b>충실가</b></div><p>두려움에 맞서면서도 권위에 의존하며 요동침</p></div></div>
+  <div class="dnote">
+    <p><b>회피·마비 열은 3 · 6 · 9입니다.</b> 각 중심에서 그 정서와 가장 단절된 유형이자 도형의 삼각형 꼭짓점이며, 뒤에 나오는 대상관계 삼조의 <b>애착</b> 그룹과 정확히 같은 집합입니다.</p>
+    <p><b>이 축은 중심하고만 직교합니다.</b> 중심마다 하나씩 대응하지만, 뒤의 세 축과는 어긋납니다 — 외부 표출 <b>8·2·7</b>과 자신감·주장 <b>3·7·8</b>은 7·8을 함께 갖고, 내부 억압 <b>1·4·5</b>와 논리·체제 <b>1·3·5</b>는 1·5를 함께 갖습니다. 따라서 유형을 확정하는 좌표계로는 쓸 수 없고, <b>중심 안에서 세 유형을 갈라 읽는 도구</b>로 쓰는 축입니다.</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec">아홉 유형 — 집착 · 날개 · 화살표</h2>
+  <p class="seclead">미니 도형에서 <b>굵은 호</b>는 날개(원주 인접), <b>화살표</b>는 도형의 변입니다. 화살표 방향은 <b>맨 위 도형과 동일한 순방향(퇴화 순환)</b>으로 그렸습니다 — <span class="lgd dn">나가는 자주색</span>이 그 유형의 퇴화 방향이고, <span class="lgd up">들어오는 초록색</span>은 거슬러 올라가면 성장 방향이 되는 변입니다. 예컨대 1번 카드에는 <b>1→4</b>가 나가고 <b>7→1</b>이 들어옵니다. 각 유형은 날개 2개와 화살표 2개를 갖고 이 넷은 서로 겹치지 않으므로, 나머지 여덟 중 정확히 네 유형과만 직접 연결됩니다. 카드의 회색 배지는 아래 세 분류 축에서의 소속입니다.</p>
+  <div class="types"><article class="card gut">
+  <div class="ch"><span class="cnum">1</span><div class="cn"><b>완벽을 추구하는 사람</b><span class="badges"><i>책임</i><i>논리</i><i>좌절</i></span></div><svg viewBox="0 0 100 100" class="mini" role="img" aria-label="1번의 날개와 화살표"><circle cx="50" cy="50" r="36" fill="none" stroke="var(--line2)" stroke-width="1.6"/><path d="M50.0,14.0 A36,36 0 0 1 85.5,43.7" fill="none" stroke="var(--gut-t)" stroke-width="4.8" stroke-linecap="round" opacity="0.42"/><line x1="71.9" y1="29.3" x2="63.8" y2="75.5" stroke="var(--down)" stroke-width="2" marker-end="url(#mD)"/><line x1="19.2" y1="42.0" x2="63.7" y2="25.8" stroke="var(--up)" stroke-width="2" marker-end="url(#mU)"/><circle cx="73.1" cy="22.4" r="6.4" fill="var(--gut-t)"/><circle cx="85.5" cy="43.7" r="4" fill="#fff" stroke="var(--gut-t)" stroke-width="2"/><circle cx="81.2" cy="68.0" r="2.2" fill="var(--line)"/><circle cx="62.3" cy="83.8" r="3.4" fill="var(--ink4)"/><circle cx="37.7" cy="83.8" r="2.2" fill="var(--line)"/><circle cx="18.8" cy="68.0" r="2.2" fill="var(--line)"/><circle cx="14.5" cy="43.7" r="3.4" fill="var(--ink4)"/><circle cx="26.9" cy="22.4" r="2.2" fill="var(--line)"/><circle cx="50.0" cy="14.0" r="4" fill="#fff" stroke="var(--gut-t)" stroke-width="2"/></svg></div>
+  <p class="fix"><span class="k">집착</span>'내가 옳다'는 독선과 억압된 분노</p>
+  <div class="two">
+    <div class="wingbox"><span class="k">날개</span><div><b>1w9</b> 이상주의자 <em>초연·온화</em></div><div><b>1w2</b> 옹호자 <em>대인적·설득적</em></div></div>
+    <div class="arrbox"><span class="k">화살표</span><div class="dn"><span class="ar">1→4</span> 침울·자기연민</div><div class="up"><span class="ar">1→7</span> 자발성·수용</div></div>
+  </div>
+</article><article class="card heart">
+  <div class="ch"><span class="cnum">2</span><div class="cn"><b>타인에게 도움을 주려는 사람</b><span class="badges"><i>책임</i><i>긍정</i><i>거부</i></span></div><svg viewBox="0 0 100 100" class="mini" role="img" aria-label="2번의 날개와 화살표"><circle cx="50" cy="50" r="36" fill="none" stroke="var(--line2)" stroke-width="1.6"/><path d="M73.1,22.4 A36,36 0 0 1 81.2,68.0" fill="none" stroke="var(--heart-t)" stroke-width="4.8" stroke-linecap="round" opacity="0.42"/><line x1="78.9" y1="41.4" x2="34.8" y2="25.3" stroke="var(--down)" stroke-width="2" marker-end="url(#mD)"/><line x1="64.8" y1="79.5" x2="80.5" y2="52.4" stroke="var(--up)" stroke-width="2" marker-end="url(#mU)"/><circle cx="73.1" cy="22.4" r="4" fill="#fff" stroke="var(--heart-t)" stroke-width="2"/><circle cx="85.5" cy="43.7" r="6.4" fill="var(--heart-t)"/><circle cx="81.2" cy="68.0" r="4" fill="#fff" stroke="var(--heart-t)" stroke-width="2"/><circle cx="62.3" cy="83.8" r="3.4" fill="var(--ink4)"/><circle cx="37.7" cy="83.8" r="2.2" fill="var(--line)"/><circle cx="18.8" cy="68.0" r="2.2" fill="var(--line)"/><circle cx="14.5" cy="43.7" r="2.2" fill="var(--line)"/><circle cx="26.9" cy="22.4" r="3.4" fill="var(--ink4)"/><circle cx="50.0" cy="14.0" r="2.2" fill="var(--line)"/></svg></div>
+  <p class="fix"><span class="k">집착</span>교만, 구세주·순교자 콤플렉스</p>
+  <div class="two">
+    <div class="wingbox"><span class="k">날개</span><div><b>2w1</b> 봉사자 <em>의무감·겸손</em></div><div><b>2w3</b> 주인 <em>사교적·야망</em></div></div>
+    <div class="arrbox"><span class="k">화살표</span><div class="dn"><span class="ar">2→8</span> 지배·강요</div><div class="up"><span class="ar">2→4</span> 자기 욕구 인정</div></div>
+  </div>
+</article><article class="card heart">
+  <div class="ch"><span class="cnum">3</span><div class="cn"><b>성공을 추구하는 사람</b><span class="badges"><i>주장</i><i>논리</i><i>애착</i></span></div><svg viewBox="0 0 100 100" class="mini" role="img" aria-label="3번의 날개와 화살표"><circle cx="50" cy="50" r="36" fill="none" stroke="var(--line2)" stroke-width="1.6"/><path d="M85.5,43.7 A36,36 0 0 1 62.3,83.8" fill="none" stroke="var(--heart-t)" stroke-width="4.8" stroke-linecap="round" opacity="0.42"/><line x1="77.7" y1="61.9" x2="54.2" y2="21.4" stroke="var(--down)" stroke-width="2" marker-end="url(#mD)"/><line x1="23.8" y1="68.0" x2="71.2" y2="68.0" stroke="var(--up)" stroke-width="2" marker-end="url(#mU)"/><circle cx="73.1" cy="22.4" r="2.2" fill="var(--line)"/><circle cx="85.5" cy="43.7" r="4" fill="#fff" stroke="var(--heart-t)" stroke-width="2"/><circle cx="81.2" cy="68.0" r="6.4" fill="var(--heart-t)"/><circle cx="62.3" cy="83.8" r="4" fill="#fff" stroke="var(--heart-t)" stroke-width="2"/><circle cx="37.7" cy="83.8" r="2.2" fill="var(--line)"/><circle cx="18.8" cy="68.0" r="3.4" fill="var(--ink4)"/><circle cx="14.5" cy="43.7" r="2.2" fill="var(--line)"/><circle cx="26.9" cy="22.4" r="2.2" fill="var(--line)"/><circle cx="50.0" cy="14.0" r="3.4" fill="var(--ink4)"/></svg></div>
+  <p class="fix"><span class="k">집착</span>성공에 대한 집착, 속임수와 허영</p>
+  <div class="two">
+    <div class="wingbox"><span class="k">날개</span><div><b>3w2</b> 매혹자 <em>따뜻·인기 중심</em></div><div><b>3w4</b> 전문가 <em>진지·작품성</em></div></div>
+    <div class="arrbox"><span class="k">화살표</span><div class="dn"><span class="ar">3→9</span> 무감각·방치</div><div class="up"><span class="ar">3→6</span> 협력·충실</div></div>
+  </div>
+</article><article class="card heart">
+  <div class="ch"><span class="cnum">4</span><div class="cn"><b>특별한 존재를 지향하는 사람</b><span class="badges"><i>위축</i><i>감정</i><i>좌절</i></span></div><svg viewBox="0 0 100 100" class="mini" role="img" aria-label="4번의 날개와 화살표"><circle cx="50" cy="50" r="36" fill="none" stroke="var(--line2)" stroke-width="1.6"/><path d="M81.2,68.0 A36,36 0 0 1 37.7,83.8" fill="none" stroke="var(--heart-t)" stroke-width="4.8" stroke-linecap="round" opacity="0.42"/><line x1="65.8" y1="77.8" x2="81.2" y2="51.1" stroke="var(--down)" stroke-width="2" marker-end="url(#mD)"/><line x1="72.3" y1="27.3" x2="64.0" y2="74.0" stroke="var(--up)" stroke-width="2" marker-end="url(#mU)"/><circle cx="73.1" cy="22.4" r="3.4" fill="var(--ink4)"/><circle cx="85.5" cy="43.7" r="3.4" fill="var(--ink4)"/><circle cx="81.2" cy="68.0" r="4" fill="#fff" stroke="var(--heart-t)" stroke-width="2"/><circle cx="62.3" cy="83.8" r="6.4" fill="var(--heart-t)"/><circle cx="37.7" cy="83.8" r="4" fill="#fff" stroke="var(--heart-t)" stroke-width="2"/><circle cx="18.8" cy="68.0" r="2.2" fill="var(--line)"/><circle cx="14.5" cy="43.7" r="2.2" fill="var(--line)"/><circle cx="26.9" cy="22.4" r="2.2" fill="var(--line)"/><circle cx="50.0" cy="14.0" r="2.2" fill="var(--line)"/></svg></div>
+  <p class="fix"><span class="k">집착</span>질투와 우울한 환상, 변덕</p>
+  <div class="two">
+    <div class="wingbox"><span class="k">날개</span><div><b>4w3</b> 귀족 <em>표현적·경쟁적</em></div><div><b>4w5</b> 보헤미안 <em>내향적·괴짜</em></div></div>
+    <div class="arrbox"><span class="k">화살표</span><div class="dn"><span class="ar">4→2</span> 밀착·의존</div><div class="up"><span class="ar">4→1</span> 원칙·규율</div></div>
+  </div>
+</article><article class="card head">
+  <div class="ch"><span class="cnum">5</span><div class="cn"><b>지식을 얻고 관찰하는 사람</b><span class="badges"><i>위축</i><i>논리</i><i>거부</i></span></div><svg viewBox="0 0 100 100" class="mini" role="img" aria-label="5번의 날개와 화살표"><circle cx="50" cy="50" r="36" fill="none" stroke="var(--line2)" stroke-width="1.6"/><path d="M62.3,83.8 A36,36 0 0 1 18.8,68.0" fill="none" stroke="var(--head-t)" stroke-width="4.8" stroke-linecap="round" opacity="0.42"/><line x1="34.2" y1="77.8" x2="18.8" y2="51.1" stroke="var(--down)" stroke-width="2" marker-end="url(#mD)"/><line x1="27.7" y1="27.3" x2="36.0" y2="74.0" stroke="var(--up)" stroke-width="2" marker-end="url(#mU)"/><circle cx="73.1" cy="22.4" r="2.2" fill="var(--line)"/><circle cx="85.5" cy="43.7" r="2.2" fill="var(--line)"/><circle cx="81.2" cy="68.0" r="2.2" fill="var(--line)"/><circle cx="62.3" cy="83.8" r="4" fill="#fff" stroke="var(--head-t)" stroke-width="2"/><circle cx="37.7" cy="83.8" r="6.4" fill="var(--head-t)"/><circle cx="18.8" cy="68.0" r="4" fill="#fff" stroke="var(--head-t)" stroke-width="2"/><circle cx="14.5" cy="43.7" r="3.4" fill="var(--ink4)"/><circle cx="26.9" cy="22.4" r="3.4" fill="var(--ink4)"/><circle cx="50.0" cy="14.0" r="2.2" fill="var(--line)"/></svg></div>
+  <p class="fix"><span class="k">집착</span>비사교성, 말·시간·지식·돈에 인색</p>
+  <div class="two">
+    <div class="wingbox"><span class="k">날개</span><div><b>5w4</b> 이단자 <em>상상력·예술성</em></div><div><b>5w6</b> 문제해결자 <em>체계적·협업</em></div></div>
+    <div class="arrbox"><span class="k">화살표</span><div class="dn"><span class="ar">5→7</span> 산만·도피</div><div class="up"><span class="ar">5→8</span> 결단·실행</div></div>
+  </div>
+</article><article class="card head">
+  <div class="ch"><span class="cnum">6</span><div class="cn"><b>안전을 추구하고 충실한 사람</b><span class="badges"><i>책임</i><i>감정</i><i>애착</i></span></div><svg viewBox="0 0 100 100" class="mini" role="img" aria-label="6번의 날개와 화살표"><circle cx="50" cy="50" r="36" fill="none" stroke="var(--line2)" stroke-width="1.6"/><path d="M37.7,83.8 A36,36 0 0 1 14.5,43.7" fill="none" stroke="var(--head-t)" stroke-width="4.8" stroke-linecap="round" opacity="0.42"/><line x1="25.8" y1="68.0" x2="72.7" y2="68.0" stroke="var(--down)" stroke-width="2" marker-end="url(#mD)"/><line x1="47.5" y1="18.3" x2="23.8" y2="59.3" stroke="var(--up)" stroke-width="2" marker-end="url(#mU)"/><circle cx="73.1" cy="22.4" r="2.2" fill="var(--line)"/><circle cx="85.5" cy="43.7" r="2.2" fill="var(--line)"/><circle cx="81.2" cy="68.0" r="3.4" fill="var(--ink4)"/><circle cx="62.3" cy="83.8" r="2.2" fill="var(--line)"/><circle cx="37.7" cy="83.8" r="4" fill="#fff" stroke="var(--head-t)" stroke-width="2"/><circle cx="18.8" cy="68.0" r="6.4" fill="var(--head-t)"/><circle cx="14.5" cy="43.7" r="4" fill="#fff" stroke="var(--head-t)" stroke-width="2"/><circle cx="26.9" cy="22.4" r="2.2" fill="var(--line)"/><circle cx="50.0" cy="14.0" r="3.4" fill="var(--ink4)"/></svg></div>
+  <p class="fix"><span class="k">집착</span>사소한 근심과 의심, 상상 속 공포</p>
+  <div class="two">
+    <div class="wingbox"><span class="k">날개</span><div><b>6w5</b> 수호자 <em>신중·독립적</em></div><div><b>6w7</b> 친구 <em>밝고 사교적</em></div></div>
+    <div class="arrbox"><span class="k">화살표</span><div class="dn"><span class="ar">6→3</span> 이미지·과잉경쟁</div><div class="up"><span class="ar">6→9</span> 이완·신뢰</div></div>
+  </div>
+</article><article class="card head">
+  <div class="ch"><span class="cnum">7</span><div class="cn"><b>즐거움을 추구하고 계획하는 사람</b><span class="badges"><i>주장</i><i>긍정</i><i>좌절</i></span></div><svg viewBox="0 0 100 100" class="mini" role="img" aria-label="7번의 날개와 화살표"><circle cx="50" cy="50" r="36" fill="none" stroke="var(--line2)" stroke-width="1.6"/><path d="M18.8,68.0 A36,36 0 0 1 26.9,22.4" fill="none" stroke="var(--head-t)" stroke-width="4.8" stroke-linecap="round" opacity="0.42"/><line x1="21.1" y1="41.4" x2="65.2" y2="25.3" stroke="var(--down)" stroke-width="2" marker-end="url(#mD)"/><line x1="35.2" y1="79.5" x2="19.5" y2="52.4" stroke="var(--up)" stroke-width="2" marker-end="url(#mU)"/><circle cx="73.1" cy="22.4" r="3.4" fill="var(--ink4)"/><circle cx="85.5" cy="43.7" r="2.2" fill="var(--line)"/><circle cx="81.2" cy="68.0" r="2.2" fill="var(--line)"/><circle cx="62.3" cy="83.8" r="2.2" fill="var(--line)"/><circle cx="37.7" cy="83.8" r="3.4" fill="var(--ink4)"/><circle cx="18.8" cy="68.0" r="4" fill="#fff" stroke="var(--head-t)" stroke-width="2"/><circle cx="14.5" cy="43.7" r="6.4" fill="var(--head-t)"/><circle cx="26.9" cy="22.4" r="4" fill="#fff" stroke="var(--head-t)" stroke-width="2"/><circle cx="50.0" cy="14.0" r="2.2" fill="var(--line)"/></svg></div>
+  <p class="fix"><span class="k">집착</span>내면의 공허, 폭식·무절제</p>
+  <div class="two">
+    <div class="wingbox"><span class="k">날개</span><div><b>7w6</b> 연예인 <em>애정·협력적</em></div><div><b>7w8</b> 현실가 <em>추진력·공격성</em></div></div>
+    <div class="arrbox"><span class="k">화살표</span><div class="dn"><span class="ar">7→1</span> 비판·완벽주의</div><div class="up"><span class="ar">7→5</span> 집중·깊이</div></div>
+  </div>
+</article><article class="card gut">
+  <div class="ch"><span class="cnum">8</span><div class="cn"><b>강함을 추구하고 자기를 주장하는 사람</b><span class="badges"><i>주장</i><i>감정</i><i>거부</i></span></div><svg viewBox="0 0 100 100" class="mini" role="img" aria-label="8번의 날개와 화살표"><circle cx="50" cy="50" r="36" fill="none" stroke="var(--line2)" stroke-width="1.6"/><path d="M14.5,43.7 A36,36 0 0 1 50.0,14.0" fill="none" stroke="var(--gut-t)" stroke-width="4.8" stroke-linecap="round" opacity="0.42"/><line x1="28.1" y1="29.3" x2="36.2" y2="75.5" stroke="var(--down)" stroke-width="2" marker-end="url(#mD)"/><line x1="80.8" y1="42.0" x2="36.3" y2="25.8" stroke="var(--up)" stroke-width="2" marker-end="url(#mU)"/><circle cx="73.1" cy="22.4" r="2.2" fill="var(--line)"/><circle cx="85.5" cy="43.7" r="3.4" fill="var(--ink4)"/><circle cx="81.2" cy="68.0" r="2.2" fill="var(--line)"/><circle cx="62.3" cy="83.8" r="2.2" fill="var(--line)"/><circle cx="37.7" cy="83.8" r="3.4" fill="var(--ink4)"/><circle cx="18.8" cy="68.0" r="2.2" fill="var(--line)"/><circle cx="14.5" cy="43.7" r="4" fill="#fff" stroke="var(--gut-t)" stroke-width="2"/><circle cx="26.9" cy="22.4" r="6.4" fill="var(--gut-t)"/><circle cx="50.0" cy="14.0" r="4" fill="#fff" stroke="var(--gut-t)" stroke-width="2"/></svg></div>
+  <p class="fix"><span class="k">집착</span>잘못의 부정·부인, 파렴치함</p>
+  <div class="two">
+    <div class="wingbox"><span class="k">날개</span><div><b>8w7</b> 이단아 <em>활동적·모험적</em></div><div><b>8w9</b> 곰 <em>조용하고 든든함</em></div></div>
+    <div class="arrbox"><span class="k">화살표</span><div class="dn"><span class="ar">8→5</span> 은둔·의심</div><div class="up"><span class="ar">8→2</span> 개방·관대</div></div>
+  </div>
+</article><article class="card gut">
+  <div class="ch"><span class="cnum">9</span><div class="cn"><b>조화와 평화를 바라는 사람</b><span class="badges"><i>위축</i><i>긍정</i><i>애착</i></span></div><svg viewBox="0 0 100 100" class="mini" role="img" aria-label="9번의 날개와 화살표"><circle cx="50" cy="50" r="36" fill="none" stroke="var(--line2)" stroke-width="1.6"/><path d="M26.9,22.4 A36,36 0 0 1 73.1,22.4" fill="none" stroke="var(--gut-t)" stroke-width="4.8" stroke-linecap="round" opacity="0.42"/><line x1="46.5" y1="20.1" x2="23.1" y2="60.6" stroke="var(--down)" stroke-width="2" marker-end="url(#mD)"/><line x1="78.7" y1="63.7" x2="55.0" y2="22.7" stroke="var(--up)" stroke-width="2" marker-end="url(#mU)"/><circle cx="73.1" cy="22.4" r="4" fill="#fff" stroke="var(--gut-t)" stroke-width="2"/><circle cx="85.5" cy="43.7" r="2.2" fill="var(--line)"/><circle cx="81.2" cy="68.0" r="3.4" fill="var(--ink4)"/><circle cx="62.3" cy="83.8" r="2.2" fill="var(--line)"/><circle cx="37.7" cy="83.8" r="2.2" fill="var(--line)"/><circle cx="18.8" cy="68.0" r="3.4" fill="var(--ink4)"/><circle cx="14.5" cy="43.7" r="2.2" fill="var(--line)"/><circle cx="26.9" cy="22.4" r="4" fill="#fff" stroke="var(--gut-t)" stroke-width="2"/><circle cx="50.0" cy="14.0" r="6.4" fill="var(--gut-t)"/></svg></div>
+  <p class="fix"><span class="k">집착</span>안일함에서 오는 나태, 미루기</p>
+  <div class="two">
+    <div class="wingbox"><span class="k">날개</span><div><b>9w8</b> 중재자 <em>자기주장 가능</em></div><div><b>9w1</b> 꿈꾸는 사람 <em>원칙적·정연</em></div></div>
+    <div class="arrbox"><span class="k">화살표</span><div class="dn"><span class="ar">9→6</span> 불안·의존</div><div class="up"><span class="ar">9→3</span> 활력·자기개발</div></div>
+  </div>
+</article></div>
+</section>
+
+<section>
+  <h2 class="sec">세 개의 분류 축</h2>
+  <p class="seclead">힘의 중심과 방향성 외에 아홉 유형을 3개씩 가르는 축이 셋 더 있습니다. 서로 다른 질문에 답하기 때문에 겹치지 않습니다 — 하나는 <b>접근 전략</b>, 하나는 <b>좌절 대처</b>, 하나는 <b>초기 관계의 각인</b>입니다.</p>
+  <div class="axis"><div class="axhead"><h3>행동방식</h3><p class="axq">원하는 것을 <b>어떻게 얻는가</b></p><p class="axdesc">정신분석가 카렌 호나이(1885–1949)의 세 가지 신경증적 경향 — 사람들을 향해·맞서·멀어져 움직이기 — 를 에니어그램에 얹은 분류. 갈등과 스트레스 상황에서의 접근 전략을 가른다.</p></div><div class="acards"><article class="acard"><div class="ah"><b>자신감·주장</b><span class="anums">3 · 7 · 8</span></div><p class="atag">사람들에 맞서 움직이기</p><p class="adesc">자아를 확장해 환경에 자기를 관철한다. 목소리와 웃음이 크고 결단력 있어 보이며 관심의 중심에 있을 때 편안하다. 골치 아픈 감정은 통제할 수 없으니 마음의 문을 열지 않는다.</p><div class="split"><span class="k">그룹 내 분화</span><div><span class="sn">3</span>성과로 관철</div><div><span class="sn">7</span>가능성과 자극으로</div><div><span class="sn">8</span>힘으로 정면 돌파</div></div><p class="note">공격적이라는 뜻이 아니라 <b>자아가 확장된다</b>는 뜻</p><p class="task"><span class="k">성장 과제</span>앞으로만 질주하는 것 → 자신의 귀중한 마음을 여는 것</p></article><article class="acard"><div class="ah"><b>봉사·책임</b><span class="anums">1 · 2 · 6</span></div><p class="atag">사람들을 향해 움직이기</p><p class="adesc">참여 규칙과 행동 원칙을 정하는 것으로 대처한다. 자기 욕구를 채우기 전에 책임을 다해야 한다는 전제가 자아감의 축이며, 마음을 고요히 두기 어렵다.</p><div class="split"><span class="k">그룹 내 분화</span><div><span class="sn">1</span>내면의 기준에</div><div><span class="sn">2</span>타인의 필요에</div><div><span class="sn">6</span>집단과 권위에</div></div><p class="note">남에게 순종하는 것이 아니라 <b>내면의 의무감에</b> 순응</p><p class="task"><span class="k">성장 과제</span>바쁘고 의무적인 자리 → 마음에 닿아 있는 목적지</p></article><article class="acard"><div class="ah"><b>내성·위축</b><span class="anums">4 · 5 · 9</span></div><p class="atag">사람들로부터 멀어지기</p><p class="adesc">외부의 요구에 지나친 압박을 느껴 안전하다고 여기는 내면세계로 물러난다. 정신적 공허감이나 몸에서 분리되는 느낌을 받기도 한다.</p><div class="split"><span class="k">그룹 내 분화</span><div><span class="sn">4</span>감정 안으로</div><div><span class="sn">5</span>지식과 관찰 안으로</div><div><span class="sn">9</span>무감각 안으로</div></div><p class="note">소심함이 아니라 <b>기준점이 내면에</b> 있다는 뜻</p><p class="task"><span class="k">성장 과제</span>위축된 존재 → 자신의 몸과 세상으로 들어가는 존재</p></article></div></div><div class="axis"><div class="axhead"><h3>하모니 그룹</h3><p class="axq">원하는 것을 <b>못 얻었을 때</b> 어떻게 대처하는가</p><p class="axdesc">리소–허드슨의 Harmonic Groups. 욕구가 충족되지 않을 때, 즉 좌절과 갈등을 어떻게 처리하는지로 묶는다. 접근 전략(행동방식)과는 논리적으로 독립이다.</p></div><div class="acards"><article class="acard"><div class="ah"><b>긍정적 태도</b><span class="anums">2 · 7 · 9</span></div><p class="atag">밝은 면으로 재구성</p><p class="adesc">삶의 밝은 면을 강조하고 남의 기분까지 북돋아 준다. 대신 자기 안의 고통스럽거나 부정적인 것을 직면하기 어려워한다.</p><div class="split"><span class="k">그룹 내 분화</span><div><span class="sn">2</span>타인의 욕구에 중점</div><div><span class="sn">7</span>자기 욕구에 중점</div><div><span class="sn">9</span>둘 다 하려다 둘 다 실패</div></div><p class="note">자기 욕구와 타인 욕구의 <b>균형</b>이 공통 난제</p></article><article class="acard"><div class="ah"><b>논리·체제</b><span class="anums">1 · 3 · 5</span></div><p class="atag">감정을 젖혀두고 해결</p><p class="adesc">객관적 필요와 감정을 뒤로 젖혀 두고 논리적으로 문제를 풀려 하며 남도 그러기를 원한다. 공통 쟁점은 특정 틀·체제 안에서 일하는 방식이다.</p><div class="split"><span class="k">그룹 내 분화</span><div><span class="sn">1</span>규칙 안에서 성실히</div><div><span class="sn">5</span>규칙 밖에서</div><div><span class="sn">3</span>이득일 땐 안, 제약일 땐 밖</div></div><p class="note">체제에 <b>얼마나 자신을 줄지</b> 확신하지 못한다</p></article><article class="acard"><div class="ah"><b>감정적 반응</b><span class="anums">4 · 6 · 8</span></div><p class="atag">감정으로 먼저 반응</p><p class="adesc">갈등에 감정적으로 반응하며 타인을 얼마나 신뢰해야 할지 판단하기 어려워한다. 상대가 감정적 반응을 보여 자기 걱정을 반영해 주기를 원한다.</p><div class="split"><span class="k">그룹 내 분화</span><div><span class="sn">4</span>안으로 끌어들여 머문다</div><div><span class="sn">6</span>지지와 의심 사이 진동</div><div><span class="sn">8</span>힘으로 바꿔 내보낸다</div></div><p class="note">자기 감정이 다뤄진 <b>뒤에야</b> 상황이 가라앉는다</p></article></div></div><div class="axis"><div class="axhead"><h3>대상관계 삼조</h3><p class="axq">초기 관계에서 <b>욕구가 어떻게 다뤄졌는가</b></p><p class="axdesc">리소–허드슨과 데이비드 다니엘스가 대상관계 이론에서 끌어온 분류. 원주에서 3칸씩 등간격인 세 정삼각형과 정확히 일치한다.</p></div><div class="acards"><article class="acard"><div class="ah"><b>애착</b><span class="anums">3 · 6 · 9</span></div><p class="atag">욕구가 충족된 관계</p><p class="adesc">대상에 붙기 위해 자기와 자기 욕구를 변형시킨다. 각 중심의 핵심 유형이자 도형의 삼각형 꼭짓점이다.</p><div class="split"><span class="k">그룹 내 분화</span><div><span class="sn">3</span>타인의 기대에 동화</div><div><span class="sn">6</span>권위와 집단에 동화</div><div><span class="sn">9</span>환경에 동화</div></div><p class="note">자기를 <b>대상에 맞춰 바꾼다</b></p></article><article class="acard"><div class="ah"><b>좌절</b><span class="anums">1 · 4 · 7</span></div><p class="atag">일관되지 않게 충족된 관계</p><p class="adesc">세상이 어때야 하는지 상(像)이 있고 그렇지 않을 때 좌절한다. 무엇이 자기를 행복하게 할지 알지만 좀처럼 얻지 못한다고 느낀다.</p><div class="split"><span class="k">그룹 내 분화</span><div><span class="sn">1</span>불완전함에 좌절</div><div><span class="sn">4</span>자기에게 없는 것에</div><div><span class="sn">7</span>한계와 제약에</div></div><p class="note">이상은 뚜렷한데 <b>손에 닿지 않는다</b></p></article><article class="acard"><div class="ah"><b>거부</b><span class="anums">2 · 5 · 8</span></div><p class="atag">무시·거부된 관계</p><p class="adesc">거부를 예상하고 미리 방어를 세운다. 자기 욕구를 드러내는 대신 다른 방식으로 관계를 확보한다.</p><div class="split"><span class="k">그룹 내 분화</span><div><span class="sn">2</span>요구 대신 준다</div><div><span class="sn">5</span>욕구를 최소화한다</div><div><span class="sn">8</span>취약함을 부인한다</div></div><p class="note">욕구를 <b>드러내지 않는 것</b>이 방어</p></article></div></div>
+</section>
+
+<section>
+  <h2 class="sec">유형은 두 좌표로 결정된다</h2>
+  <p class="seclead">힘의 중심·행동방식·하모니 그룹·대상관계, 이 네 축은 모두 서로 직교합니다(앞의 방향성 축은 여기 포함되지 않습니다). 어느 두 축을 골라도 모든 블록 쌍의 교집합이 정확히 한 유형이라는 뜻입니다. 아래는 행=힘의 중심, 열=행동방식으로 놓은 격자인데, 나머지 두 축이 두 대각선 방향으로 그대로 나타납니다.</p>
+  <div class="latwrap">
+    <div class="agmain"><div></div><div class="hd">자신감·주장</div><div class="hd">봉사·책임</div><div class="hd">내성·위축</div><div class="rh">장중심</div><div class="gcell gut">8</div><div class="gcell gut">1</div><div class="gcell gut">9</div><div class="rh">가슴중심</div><div class="gcell heart">3</div><div class="gcell heart">2</div><div class="gcell heart">4</div><div class="rh">머리중심</div><div class="gcell head">7</div><div class="gcell head">6</div><div class="gcell head">5</div></div>
+    <div class="panels"><div class="pan"><h4>가로 — 힘의 중심</h4><p>같은 중심끼리 한 줄</p><div class="pgrid"><div class="a">8</div><div class="a">1</div><div class="a">9</div><div class="b">3</div><div class="b">2</div><div class="b">4</div><div class="c">7</div><div class="c">6</div><div class="c">5</div></div><p class="pleg">장 <b>8·9·1</b> / 가슴 <b>2·3·4</b> / 머리 <b>5·6·7</b></p></div><div class="pan"><h4>세로 — 행동방식</h4><p>같은 접근 전략끼리 한 줄</p><div class="pgrid"><div class="a">8</div><div class="b">1</div><div class="c">9</div><div class="a">3</div><div class="b">2</div><div class="c">4</div><div class="a">7</div><div class="b">6</div><div class="c">5</div></div><p class="pleg">주장 <b>3·7·8</b> / 책임 <b>1·2·6</b> / 위축 <b>4·5·9</b></p></div><div class="pan"><h4>대각 ↘ — 하모니 그룹</h4><p>행+열이 같은 칸끼리</p><div class="pgrid"><div class="a">8</div><div class="b">1</div><div class="c">9</div><div class="b">3</div><div class="c">2</div><div class="a">4</div><div class="c">7</div><div class="a">6</div><div class="b">5</div></div><p class="pleg">긍정 <b>2·7·9</b> / 논리 <b>1·3·5</b> / 감정 <b>4·6·8</b></p></div><div class="pan"><h4>대각 ↙ — 대상관계</h4><p>행−열이 같은 칸끼리 = 정삼각형</p><div class="pgrid"><div class="a">8</div><div class="c">1</div><div class="b">9</div><div class="b">3</div><div class="a">2</div><div class="c">4</div><div class="c">7</div><div class="b">6</div><div class="a">5</div></div><p class="pleg">애착 <b>3·6·9</b> / 좌절 <b>1·4·7</b> / 거부 <b>2·5·8</b></p></div></div>
+  </div>
+  <p class="gridcap"><b>같은 색 = 같은 그룹.</b> 네 방향 모두 각 그룹이 세 행과 세 열에 정확히 한 번씩 걸칩니다. 아홉 개의 점과 네 개의 평행선 다발 — 수학적으로 <b>3차 아핀평면 AG(2,3)</b> 과 같은 구조입니다.</p>
+
+  <div class="proc">
+    <div class="steps">
+      <h4>판별 절차</h4>
+      <ol>
+        <li><b>기저 정서</b> — 평소 밑에 흐르는 것이 분노인가, 수치심인가, 두려움인가 <span class="narrow">→ 3개로</span></li>
+        <li><b>스트레스 대처</b> — 압박이 오면 주장하는가, 책임을 떠안는가, 물러나는가 <span class="narrow">→ 1개로 확정</span></li>
+        <li><b>교차검증</b> — 좌절했을 때 긍정적으로 재구성하는가, 논리로 가는가, 감정으로 반응하는가 <span class="narrow">→ 같은 답이 나와야 한다</span></li>
+      </ol>
+      <p class="ex">두 좌표만으로 답이 나오므로 <b>남은 축은 항상 검산으로 쓸 수 있습니다.</b> 예컨대 가슴중심 + 내성·위축 = 4번인데 하모니가 논리·체제로 나왔다면, 논리·체제 × 가슴중심은 3번이고 논리·체제 × 위축은 5번이라 어느 쪽과도 맞지 않습니다. 자기보고 하나가 틀렸다는 신호이고, <b>어느 좌표에서 어긋났는지가 그 자체로 정보</b>입니다.</p>
+    </div>
+    <aside class="warn">
+      <h4>두 가지 유보</h4>
+      <p><b>정합성은 타당성의 증거가 아닙니다.</b> 행동방식과 하모니 그룹은 애초에 '각 중심의 에너지를 다루는 세 방식'으로 도출되어 직교성이 설계에 내장되어 있습니다. 구조가 깔끔하다는 것은 분류가 일관되게 만들어졌다는 뜻이고, 그 분류가 실제 성격을 잘 포착하는지는 별개의 경험적 문제입니다.</p>
+      <p><b>용어가 겹칩니다.</b> 문서의 '하모니 그룹'은 리소–허드슨의 Harmonic Groups(2·7·9 / 1·3·5 / 4·6·8)이지만, 일부 자료는 대상관계 삼조(3·6·9 / 1·4·7 / 2·5·8)를 Harmony Groups라고 부릅니다. 자료를 찾을 때는 <b>번호 조합으로 확인</b>하십시오.</p>
+    </aside>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec">본능 하위유형 27</h2>
+  <p class="seclead">같은 집착이 어느 본능 영역에서 작동하느냐에 따라 겉모습이 달라집니다. <span class="ctr">◆</span>는 역유형 — 그 유형의 전형과 반대로 보여 오진이 가장 잦은 자리입니다.</p>
+  <div class="inst">
+    <div class="ihead">
+      <div>유형</div>
+      <div>자기보존적 본능<small>신체적 안락·안전, 음식·옷·금전·건강</small></div>
+      <div>사회적 본능<small>타인의 사랑과 인정, 사교성·정치성</small></div>
+      <div>성적 본능<small>강렬한 경험과 짜릿함, 매니아 기질</small></div>
+    </div>
+    <div class="irow gut"><div class="ilab"><span class="inum">1</span>완벽 추구</div><div class="icell"><b>걱정</b><span>자기에게 먼저 완벽 요구</span></div><div class="icell"><b>경직</b><span>규범의 모범·교사 역할</span></div><div class="icell ct"><span class="ctr">◆</span><b>열정</b><span>분노를 드러내 개혁</span></div></div><div class="irow heart"><div class="ilab"><span class="inum">2</span>도움을 주려는</div><div class="icell ct"><span class="ctr">◆</span><b>특권</b><span>어리게 굴며 보살핌 유도</span></div><div class="icell"><b>야망</b><span>집단 내 영향력 확보</span></div><div class="icell"><b>유혹</b><span>일대일 매혹으로 획득</span></div></div><div class="irow heart"><div class="ilab"><span class="inum">3</span>성공 추구</div><div class="icell ct"><span class="ctr">◆</span><b>안전</b><span>허영 없는 척하는 허영</span></div><div class="icell"><b>명성</b><span>지위와 무대 이미지</span></div><div class="icell"><b>매력</b><span>이상적 남성상·여성상</span></div></div><div class="irow heart"><div class="ilab"><span class="inum">4</span>특별한 존재</div><div class="icell ct"><span class="ctr">◆</span><b>끈기</b><span>고통을 말없이 견딤</span></div><div class="icell"><b>수치</b><span>열등감·희생자 위치</span></div><div class="icell"><b>경쟁</b><span>질투가 분노로 전환</span></div></div><div class="irow head"><div class="ilab"><span class="inum">5</span>지식·관찰</div><div class="icell"><b>성채</b><span>은신처와 경계선 방어</span></div><div class="icell"><b>토템</b><span>전문지식으로 소속</span></div><div class="icell ct"><span class="ctr">◆</span><b>신뢰</b><span>한 사람과 완전한 친밀</span></div></div><div class="irow head"><div class="ilab"><span class="inum">6</span>안전·충실</div><div class="icell"><b>온기</b><span>우호적 동맹으로 안전</span></div><div class="icell"><b>의무</b><span>규범과 권위에 준거</span></div><div class="icell ct"><span class="ctr">◆</span><b>힘</b><span>대공포적, 먼저 돌진</span></div></div><div class="irow head"><div class="ilab"><span class="inum">7</span>즐거움 추구</div><div class="icell"><b>가문</b><span>실용적 인맥과 기회</span></div><div class="icell ct"><span class="ctr">◆</span><b>희생</b><span>대의를 위한 절제</span></div><div class="icell"><b>암시</b><span>몽상적 열광·이상화</span></div></div><div class="irow gut"><div class="ilab"><span class="inum">8</span>강함 추구</div><div class="icell"><b>생존</b><span>필요를 확실히 챈다</span></div><div class="icell ct"><span class="ctr">◆</span><b>연대</b><span>약자의 후견인·멘토</span></div><div class="icell"><b>소유</b><span>장악하는 존재감</span></div></div><div class="irow gut"><div class="ilab"><span class="inum">9</span>조화·평화</div><div class="icell"><b>식욕</b><span>습관으로 자기 위안</span></div><div class="icell ct"><span class="ctr">◆</span><b>참여</b><span>집단 위해 과잉 활동</span></div><div class="icell"><b>융합</b><span>중요한 타인에 동화</span></div></div>
+  </div>
+</section>
+
+<footer>
+  <h3>읽을 때의 원칙</h3>
+  <ul>
+    <li><b>다섯 개의 층을 분리해서 본다</b> — 핵심 유형(집착)은 어떤 상태에서도 변하지 않는 동기, 분류 축은 그 동기가 드러나는 방식, 날개는 평소 꾸준히 보이는 만성적 결, 화살표는 특정 압박이나 이완 국면에서만 나타나는 국면적 전환, 본능은 도형과 무관한 독립 차원이다.</li>
+    <li><b>날개는 방향이 없고 화살표는 있다</b> — 날개는 좌·우가 대등하며 환경 적응의 자원이지만, 자기 집착을 가리는 가면으로 쓰이면 오히려 자기로부터 멀어진다. 대체로 20대 후반에 한쪽으로 굳어지고 중년 이후 반대쪽이 열린다.</li>
+    <li><b>화살표는 유형이 바뀌는 것이 아니다</b> — 동기는 그대로인 채 행동 레퍼토리만 상대 유형의 것을 쓴다. 리소의 발달 수준(건강 1–3 / 평균 4–6 / 불건강 7–9)과 함께 읽어야 스위치가 아닌 점진적 변화로 이해된다.</li>
+    <li><b>해석은 갈린다</b> — 리소–허드슨은 성장 방향을 항상 긍정적으로 보지만, 팔머 계열은 이를 '안전점'으로 부르며 그 유형의 낮은 측면도 나올 수 있다고 본다.</li>
+    <li><b>도형의 수학과 상징을 구분한다</b> — 헥사드의 순서를 1/7의 소수 전개에서 끌어내는 설명이 널리 퍼져 있지만, 그 주기가 6이 되는 것은 10진법에서만 성립하고(2진법에서는 3) 자릿수를 점 번호로 읽는 것 자체가 해석이다. 산술적 필연이 아니라 상징적 구성으로 보는 편이 정확하다.</li>
+    <li><b>출처</b> — 유형 명칭·집착·힘의 중심·행동방식(Roxanne Howe-Murphy, <i>Deep Living</i> 발췌)·하모니 그룹은 「에니어그램」 문서, 날개 명칭과 대상관계 삼조는 리소–허드슨, 본능 하위유형 27은 나란조·체스넛 계열. 본능 하위유형과 대상관계 삼조는 저자별 명명 차가 큰 층이므로 활용 시 출처를 하나로 통일할 것.</li>
+  </ul>
+</footer>
+
+</body>
+</html>
