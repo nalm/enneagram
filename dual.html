@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>듀얼 엔진 매트릭스 — 접근·회피 두 시스템으로 확장한 에니어그램</title>
+<style>
+:root{
+  --gut:#1B4FC4; --heart:#D42A2A; --head:#E5BF00;
+  --gut-t:#1B4FC4; --heart-t:#D42A2A; --head-t:#907C0A;
+  --grow:#1B7F4B; --stress:#A02182;
+  --ink:#1c1c1a; --ink2:#484842; --ink3:#75756d; --ink4:#a3a29a;
+  --line:#d8d4cc; --line2:#eae7e1; --paper:#fbf9f6; --card:#fff; --tint:#f5f2ed;
+}
+*{box-sizing:border-box}
+body{margin:0 auto; max-width:1500px; padding:34px 34px 80px; background:var(--paper); color:var(--ink);
+  font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",ui-sans-serif,system-ui,sans-serif;
+  font-size:15px; line-height:1.6; -webkit-font-smoothing:antialiased; text-size-adjust:100%}
+svg{display:block; max-width:100%; height:auto}
+.gut{--c:var(--gut); --ct:var(--gut-t)} .heart{--c:var(--heart); --ct:var(--heart-t)} .head{--c:var(--head); --ct:var(--head-t)}
+.en{font-weight:400; font-style:normal; color:var(--ink4); font-size:0.8em; margin-left:4px; white-space:nowrap}
+
+.sitenav{display:flex; flex-wrap:wrap; gap:7px; margin:0 0 24px; padding-bottom:15px; border-bottom:1px solid var(--line)}
+.sitenav a{font-size:13.5px; font-weight:600; text-decoration:none; color:var(--ink3);
+  padding:6px 14px; border-radius:20px; border:1px solid var(--line); background:#fff}
+.sitenav a:hover{color:var(--ink); border-color:var(--ink3)}
+.sitenav a.on{color:#fff; background:var(--ink); border-color:var(--ink)}
+
+.top{border-bottom:3px solid var(--ink); padding-bottom:18px; margin-bottom:32px}
+h1{font-size:31px; margin:0 0 8px; letter-spacing:-0.03em}
+.tagline{font-size:16px; color:var(--ink2); margin:0 0 12px}
+.note{margin:0; font-size:14px; color:var(--ink2); line-height:1.65; max-width:105ch;
+  background:var(--tint); padding:13px 16px; border-radius:8px}
+h2.sec{font-size:21px; margin:0 0 5px; letter-spacing:-0.02em}
+p.seclead{margin:0 0 18px; font-size:14.5px; color:var(--ink2); line-height:1.65; max-width:105ch}
+section{margin-bottom:48px}
+
+/* 두 엔진 */
+.eng{display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px}
+.ec{background:var(--card); border:1px solid var(--line); border-radius:9px; padding:17px 19px 18px; border-top:5px solid}
+.ec.g{border-top-color:var(--grow)} .ec.r{border-top-color:var(--stress)}
+.eh{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap}
+.eh span{font-size:15px}
+.eh b{font-size:18px}
+.ec.g .eh b{color:var(--grow)} .ec.r .eh b{color:var(--stress)}
+.eh em{font-style:normal; font-size:12.5px; color:var(--ink3)}
+.ec p{margin:10px 0 0; font-size:14px; color:var(--ink2); line-height:1.6}
+.ec .ref{font-size:12.5px; color:var(--ink3); margin-top:8px; padding-top:8px; border-top:1px solid var(--line2)}
+
+/* 사분면 주석 */
+.qn{margin-top:18px; background:var(--card); border:1px solid var(--line); border-radius:9px; padding:16px 19px}
+.qn p{margin:0; font-size:14px; color:var(--ink2); line-height:1.65}
+.qn p+p{margin-top:10px}
+.qn2{margin:14px 0 0; font-size:13.8px; color:var(--ink2); line-height:1.65; background:var(--tint); padding:13px 16px; border-radius:8px}
+
+/* 3×3 매트릭스 */
+.mx{display:grid; grid-template-columns:minmax(150px,0.85fr) repeat(3,minmax(230px,2fr));
+  background:var(--card); border:1px solid var(--line); border-radius:9px; overflow:hidden}
+.mh{padding:11px 14px; background:var(--tint); border-bottom:1.5px solid var(--line); font-size:13.5px; font-weight:700}
+.mh small{display:block; font-weight:400; font-size:11px; color:var(--ink3); margin-top:3px; line-height:1.5}
+.mh small b{color:var(--ink2)}
+.gd{color:var(--grow)} .rd{color:var(--stress)}
+.ml{padding:14px; border-bottom:1px solid var(--line2); border-left:6px solid var(--c); display:flex; flex-direction:column}
+.ml b{font-size:14.5px; color:var(--ct); line-height:1.4}
+.ml em{font-style:normal; font-size:11.5px; color:var(--ink3); margin-top:2px}
+.ml .pp{font-size:12px; color:var(--ink2); margin-top:7px; line-height:1.45}
+.ml .bs{font-size:12.5px; margin-top:8px; font-weight:600}
+.ml .bs.g{color:var(--grow)} .ml .bs.r{color:var(--stress)}
+.mc{padding:0; border-bottom:1px solid var(--line2); border-left:1px solid var(--line2)}
+.mode{padding:12px 15px}
+.mode.g{background:#f4f9f5} .mode.r{border-top:1px solid var(--line2)}
+.mode .dot{font-size:11px; margin-right:5px}
+.mode b{font-size:14.5px}
+.mode.g b{color:var(--grow)} .mode.r b{color:var(--ink)}
+.mode .tn{display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:50%;
+  background:var(--stress); color:#fff; font-size:12px; font-weight:800; margin-right:6px; vertical-align:1px}
+.mode p{margin:5px 0 0; font-size:13px; color:var(--ink2); line-height:1.55}
+.mx>div:nth-last-child(-n+4){border-bottom:none}
+
+/* 표 */
+.wrap{border:1px solid var(--line); border-radius:9px; background:var(--card); overflow-x:auto}
+table{border-collapse:collapse; width:100%; font-size:14px}
+th,td{border-bottom:1px solid var(--line2); padding:10px 14px; text-align:left; vertical-align:top}
+thead th{background:var(--tint); font-size:12.5px; font-weight:700; color:var(--ink2); border-bottom:1.5px solid var(--line); white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+.vn{font-weight:800; font-size:16px; width:50px}
+.vg{font-weight:600}
+.was{color:var(--ink3); text-decoration:line-through}
+.why{font-size:13px; color:var(--ink2); line-height:1.55}
+.ftab td:nth-child(1){white-space:nowrap} .ftab th:nth-child(4){width:44%}
+
+/* 접속 규칙 */
+.rules{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:15px}
+.rules article{background:var(--card); border:1px solid var(--line); border-radius:9px; padding:15px 17px}
+.rules b{display:block; font-size:15px; margin-bottom:6px}
+.rules p{margin:0; font-size:13.5px; color:var(--ink2); line-height:1.6}
+
+.warn2{background:var(--tint); border:1px solid var(--line); border-radius:9px; padding:17px 20px}
+.warn2 p{margin:0; font-size:14px; color:var(--ink2); line-height:1.7}
+.warn2 p+p{margin-top:11px}
+.warn2 i{font-style:italic}
+
+footer{border-top:1px solid var(--line); padding-top:20px; font-size:13.5px; color:var(--ink3); line-height:1.75}
+footer h3{font-size:15px; color:var(--ink); margin:0 0 9px}
+footer ul{margin:0; padding-left:19px} footer li+li{margin-top:8px}
+footer b{color:var(--ink2)}
+
+@media (max-width:1000px){
+  .mx{grid-template-columns:1fr}
+  .mh{display:none}
+  .ml{border-radius:8px 8px 0 0; margin-top:16px; background:var(--tint); border:1px solid var(--line); border-left:6px solid var(--c)}
+  .mc{border:1px solid var(--line); border-top:none; border-left:1px solid var(--line)}
+  .mc::before{display:block; padding:8px 15px 0; font-size:11px; font-weight:700; color:var(--ink4)}
+  .mc:nth-of-type(4n+3)::before{content:"능동적 표출 — 밖으로"}
+  .mc:nth-of-type(4n)::before{content:"내면적 응축 — 안으로"}
+  .mc:nth-of-type(4n+1)::before{content:"조율 · 차단"}
+  .mx>div:nth-last-child(-n+4){border-bottom:1px solid var(--line)}
+}
+@media (max-width:900px){
+  body{padding:22px 15px 56px}
+  h1{font-size:25px} .tagline{font-size:15px}
+}
+@media print{
+  @page{size:A3 portrait; margin:11mm}
+  body{max-width:none; padding:0; font-size:10.5px}
+  .sitenav{display:none}
+  h1{font-size:21px} h2.sec{font-size:15px}
+  section{margin-bottom:24px; page-break-inside:avoid}
+  .ec,.rules article,.warn2,.mx,.wrap{page-break-inside:avoid}
+}
+
+</style>
+</head>
+<body>
+
+<nav class="sitenav"><a href="index.html">인포그래픽 한 장</a><a href="dual.html" class="on">듀얼 엔진 매트릭스</a></nav>
+
+<div class="top">
+  <h1>듀얼 엔진 매트릭스</h1>
+  <p class="tagline">접근 시스템과 회피 시스템을 <b>독립된 두 축</b>으로 둔 에니어그램 확장안</p>
+  <p class="note">기존 에니어그램은 결핍을 방어하는 회피 패턴만 기술합니다. 여기에 자원을 얻으려 움직이는 접근 패턴을 나란히 놓고, 둘을 하나의 연속선이 아니라 <b>서로 독립된 축</b>으로 규정합니다. 이 규정이 이 확장안의 핵심 주장입니다.</p>
+</div>
+
+<section>
+  <h2 class="sec">두 개의 엔진</h2>
+  <div class="eng">
+    <article class="ec g">
+      <div class="eh"><span>🟢</span><b>성장 모드</b><em>열망 · 접근 시스템</em></div>
+      <p>자원, 연결, 확실성을 <b>얻기 위해</b> 에너지를 쓰는 능동적 패턴. 무엇을 향해 가는가로 작동한다.</p>
+      <p class="ref">심리학의 행동활성화체계(BAS)에 대응한다.</p>
+    </article>
+    <article class="ec r">
+      <div class="eh"><span>🔴</span><b>스트레스 모드</b><em>결핍 · 회피 시스템</em></div>
+      <p>손실, 고립, 혼돈으로 인한 결핍감을 <b>방어하기 위해</b> 작동하는 생존 패턴. 무엇을 피하는가로 작동한다.</p>
+      <p class="ref">행동억제체계(BIS)에 대응하며, 전통적 에니어그램이 기술해 온 층이다.</p>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec">왜 '독립된 두 축'인가</h2>
+  <p class="seclead">두 엔진을 하나의 연속선으로 보면 리소의 발달 수준(건강 1–3 / 평균 4–6 / 불건강 7–9)을 다시 이름 붙인 것에 그칩니다. 독립 축으로 두면 아래 사분면이 생기고, <b>대각선 위에 없는 두 칸</b>이 새로 설명됩니다.</p>
+  <svg viewBox="0 0 560 400" xmlns="http://www.w3.org/2000/svg" role="img" font-family="ui-sans-serif, system-ui, sans-serif">
+<title>접근 시스템과 회피 시스템을 독립 축으로 둔 사분면</title>
+<desc>가로축은 접근 시스템 강도, 세로축은 회피 시스템 강도. 네 사분면은 위축, 과열, 정체, 유연한 확장이며, 위축에서 유연한 확장으로 이어지는 대각선만이 기존 발달 수준이 설명하는 축이다.</desc>
+<defs><marker id="ax" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#75756d"/></marker></defs>
+<rect x="86" y="34" width="200" height="150" fill="#e8e4ee"/>
+<text x="186" y="68" text-anchor="middle" font-size="16" font-weight="800" fill="#1c1c1a">위축</text>
+<text x="186" y="86" text-anchor="middle" font-size="10.5" fill="#75756d">접근 낮음 · 회피 높음</text>
+<text x="186" y="114" text-anchor="middle" font-size="11" fill="#484842">방어만 작동한다. 기존 에니어그램이</text>
+<text x="186" y="130" text-anchor="middle" font-size="11" fill="#484842">주로 기술하는 영역</text>
+<rect x="286" y="34" width="200" height="150" fill="#f9e0d6"/>
+<text x="386" y="68" text-anchor="middle" font-size="16" font-weight="800" fill="#1c1c1a">과열</text>
+<text x="386" y="86" text-anchor="middle" font-size="10.5" fill="#75756d">접근 높음 · 회피 높음</text>
+<text x="386" y="114" text-anchor="middle" font-size="11" fill="#484842">성과는 나지만 강박과 소진이 따른다.</text>
+<text x="386" y="130" text-anchor="middle" font-size="11" fill="#484842">고성과자에게 가장 흔하다</text>
+<rect x="86" y="184" width="200" height="150" fill="#f0efec"/>
+<text x="186" y="218" text-anchor="middle" font-size="16" font-weight="800" fill="#1c1c1a">정체</text>
+<text x="186" y="236" text-anchor="middle" font-size="10.5" fill="#75756d">접근 낮음 · 회피 낮음</text>
+<text x="186" y="264" text-anchor="middle" font-size="11" fill="#484842">위협도 추진도 없다. 평온해</text>
+<text x="186" y="280" text-anchor="middle" font-size="11" fill="#484842">보이나 무기력하다</text>
+<rect x="286" y="184" width="200" height="150" fill="#e2efe6"/>
+<text x="386" y="218" text-anchor="middle" font-size="16" font-weight="800" fill="#1c1c1a">유연한 확장</text>
+<text x="386" y="236" text-anchor="middle" font-size="10.5" fill="#75756d">접근 높음 · 회피 낮음</text>
+<text x="386" y="264" text-anchor="middle" font-size="11" fill="#484842">자원을 쓰면서도 소진되지</text>
+<text x="386" y="280" text-anchor="middle" font-size="11" fill="#484842">않는다</text>
+<line x1="286" y1="34" x2="286" y2="334" stroke="#fff" stroke-width="3"/>
+<line x1="86" y1="184" x2="486" y2="184" stroke="#fff" stroke-width="3"/>
+<line x1="138" y1="152" x2="434" y2="216" stroke="#1c1c1a" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ax)" opacity="0.75"/>
+<text x="286" y="176" text-anchor="middle" font-size="11" font-weight="700" fill="#1c1c1a" transform="rotate(36.9 286 176)">기존 발달 수준이 설명하는 축</text>
+<line x1="86" y1="348" x2="494" y2="348" stroke="#75756d" stroke-width="1.4" marker-end="url(#ax)"/>
+<line x1="72" y1="334" x2="72" y2="26" stroke="#75756d" stroke-width="1.4" marker-end="url(#ax)"/>
+<text x="286" y="368" text-anchor="middle" font-size="12" font-weight="700" fill="#484842">접근 시스템 (BAS) 강도</text>
+<text x="56" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="#484842" transform="rotate(-90 56 184)">회피 시스템 (BIS) 강도</text>
+</svg>
+  <div class="qn">
+    <p><b>대각선(위축 → 유연한 확장)이 기존 발달 수준이 다루는 축입니다.</b> 그런데 현실에서 흔한 두 상태가 이 선 위에 없습니다.</p>
+    <p><b>과열</b> — 접근과 회피가 동시에 높습니다. 성과를 내면서 소진되는 사람은 '건강한지 불건강한지' 하나로 답할 수 없습니다. 단일 연속선 모형에서는 위치를 잡지 못합니다.</p>
+    <p><b>정체</b> — 둘 다 낮습니다. 방어할 것도 추구할 것도 없는 상태로, 평온과 구별해야 합니다.</p>
+    <p>이 두 칸을 설명할 수 있다는 것이 확장안의 실질적 기여입니다. 반대로 두 엔진을 연속선으로 되돌리면 이 기여가 사라집니다.</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec">3 × 3 매트릭스</h2>
+  <p class="seclead">행은 세 영역(힘의 중심), 열은 정서를 처리하는 세 방향입니다. 각 칸에 두 모드가 함께 들어갑니다. 🔴 층의 아홉 배치는 기존 방향성 축(외부표출 8·2·7 / 내부억압 1·4·5 / 회피 9·3·6)과 정확히 일치합니다.</p>
+  <div class="mx"><div class="mh corner">영역 · 기저</div><div class="mh">능동적 표출<span class="en">(Externalized)</span><small><span class="gd">🟢</span> 밖으로 <b>확장</b>한다 &nbsp;·&nbsp; <span class="rd">🔴</span> 밖으로 <b>폭발</b>시킨다</small></div><div class="mh">내면적 응축<span class="en">(Internalized)</span><small><span class="gd">🟢</span> 안으로 <b>심화</b>한다 &nbsp;·&nbsp; <span class="rd">🔴</span> 안으로 <b>억압</b>한다</small></div><div class="mh">조율 · 차단<span class="en">(Modulated)</span><small><span class="gd">🟢</span> 흐름을 <b>조율</b>한다 &nbsp;·&nbsp; <span class="rd">🔴</span> 정서를 <b>마비</b>시킨다</small></div><div class="ml gut"><b>① 물리·생존 영역</b><em>장 중심 · Gut</em><span class="pp">자원 확보 및 통제력 유지</span><span class="bs g">🟢 활력 <i class="en">(Vitality)</i></span><span class="bs r">🔴 분노 <i class="en">(Anger)</i></span></div><div class="mc gut"><div class="mode g"><span class="dot">🟢</span><b>개척자</b><i class="en">(Pioneer)</i><p>새로운 자본과 시스템을 구축해 영토(안정성)를 확장한다</p></div><div class="mode r"><span class="dot">🔴</span><span class="tn">8</span><b>도전가</b><i class="en">(The Challenger)</i><p>통제력을 잃고 약해지는 결핍을 방어하려 분노를 폭발시킨다</p></div></div><div class="mc gut"><div class="mode g"><span class="dot">🟢</span><b>최적화가</b><i class="en">(Optimizer)</i><p>주어진 자원의 효율을 극대화하고 엄격한 자기 관리로 안정성을 확보한다</p></div><div class="mode r"><span class="dot">🔴</span><span class="tn">1</span><b>개혁가</b><i class="en">(The Reformer)</i><p>결함이나 실수를 저지르는 결핍을 억누르며 완벽함에 집착한다</p></div></div><div class="mc gut"><div class="mode g"><span class="dot">🟢</span><b>분배자</b><i class="en">(Distributor)</i><p>마찰을 줄이고 시스템의 흐름을 관리해 전체의 평온을 유지한다</p></div><div class="mode r"><span class="dot">🔴</span><span class="tn">9</span><b>평화주의자</b><i class="en">(The Peacemaker)</i><p>충돌과 분리의 결핍을 회피하려 분노 자체를 마비시킨다</p></div></div><div class="ml heart"><b>② 사회·관계 영역</b><em>가슴 중심 · Heart</em><span class="pp">사회적 연결 및 영향력 획득</span><span class="bs g">🟢 진정성 <i class="en">(Authenticity)</i></span><span class="bs r">🔴 수치심 <i class="en">(Shame)</i></span></div><div class="mc heart"><div class="mode g"><span class="dot">🟢</span><b>촉진자</b><i class="en">(Facilitator)</i><p>관계 맺는 사람들에게 풍부한 경험을 제공하며 영향력을 확장한다</p></div><div class="mode r"><span class="dot">🔴</span><span class="tn">2</span><b>조력자</b><i class="en">(The Helper)</i><p>사랑받지 못할 수치심을 덮으려 타인의 필요에 맹목적으로 개입한다</p></div></div><div class="mc heart"><div class="mode g"><span class="dot">🟢</span><b>공감자</b><i class="en">(Empathizer)</i><p>타인의 깊은 가치를 수용해 대체 불가능한 1:1 신뢰를 형성한다</p></div><div class="mode r"><span class="dot">🔴</span><span class="tn">4</span><b>개인주의자</b><i class="en">(The Individualist)</i><p>평범해질 수치심을 방어하려 자신만의 비애와 독특함으로 내면화한다</p></div></div><div class="mc heart"><div class="mode g"><span class="dot">🟢</span><b>매개자</b><i class="en">(Connector)</i><p>자아를 앞세우지 않고 사람들을 잇는 허브가 되어 소속감을 얻는다</p></div><div class="mode r"><span class="dot">🔴</span><span class="tn">3</span><b>성취자</b><i class="en">(The Achiever)</i><p>가치 없는 존재가 될 결핍감을 포장된 성공과 이미지로 가린다</p></div></div><div class="ml head"><b>③ 인지·의미 영역</b><em>머리 중심 · Head</em><span class="pp">지적 확실성 및 의미 탐구</span><span class="bs g">🟢 호기심 <i class="en">(Curiosity)</i></span><span class="bs r">🔴 공포 <i class="en">(Fear)</i></span></div><div class="mc head"><div class="mode g"><span class="dot">🟢</span><b>비전 제시자</b><i class="en">(Visionary)</i><p>개념과 철학을 현실에 투영하고 설득해 지적 통제력을 얻는다</p></div><div class="mode r"><span class="dot">🔴</span><span class="tn">7</span><b>열정가</b><i class="en">(The Enthusiast)</i><p>고통과 결핍의 공포에서 도망치려 외부의 쾌락과 자극을 쫓는다</p></div></div><div class="mc head"><div class="mode g"><span class="dot">🟢</span><b>통찰가</b><i class="en">(Insighter)</i><p>정보를 융합해 흔들림 없는 자신만의 내재지로 응축시켜 확실성을 얻는다</p></div><div class="mode r"><span class="dot">🔴</span><span class="tn">5</span><b>탐구자</b><i class="en">(The Investigator)</i><p>무능력함에 대한 공포를 방어하고자 은둔하며 지식 축적에 몰두한다</p></div></div><div class="mc head"><div class="mode g"><span class="dot">🟢</span><b>통합자</b><i class="en">(Integrator)</i><p>관점의 모순을 수용하고 다원적으로 관찰해 전체의 맥락을 깨닫는다</p></div><div class="mode r"><span class="dot">🔴</span><span class="tn">6</span><b>충실가</b><i class="en">(The Loyalist)</i><p>불확실성의 공포에 맞서면서도 규칙이나 외부 권위에 강박적으로 의존한다</p></div></div></div>
+</section>
+
+<section>
+  <h2 class="sec">전통 미덕 층과의 대조</h2>
+  <p class="seclead">긍정 층은 새로 만든 것이 아닙니다. 이차조 계열에는 격정(passion)에 대응하는 <b>미덕(virtue)</b> 층이 이미 있습니다. 🟢 명칭은 이 미덕 층을 역할·기능 언어로 옮긴 것에 가깝습니다 — 실무 전달력은 올라가지만, 선행 층이 있다는 사실은 명시해야 합니다.</p>
+  <div class="wrap">
+  <table class="vtab">
+    <thead><tr><th>유형</th><th>격정 (Passion)</th><th>전통 미덕 (Virtue)</th><th>이 모델의 🟢 명칭</th></tr></thead>
+    <tbody><tr><td class="vn">1</td><td>분노</td><td>평정 Serenity</td><td class="vg">최적화가</td></tr><tr><td class="vn">2</td><td>교만</td><td>겸손 Humility</td><td class="vg">촉진자</td></tr><tr><td class="vn">3</td><td>허영</td><td>진실성 Truthfulness</td><td class="vg">매개자</td></tr><tr><td class="vn">4</td><td>질투</td><td>평온 Equanimity</td><td class="vg">공감자</td></tr><tr><td class="vn">5</td><td>인색</td><td>무집착 Non-attachment</td><td class="vg">통찰가</td></tr><tr><td class="vn">6</td><td>두려움</td><td>용기 Courage</td><td class="vg">통합자</td></tr><tr><td class="vn">7</td><td>탐닉</td><td>절제 Sobriety</td><td class="vg">비전 제시자</td></tr><tr><td class="vn">8</td><td>욕정</td><td>순수 Innocence</td><td class="vg">개척자</td></tr><tr><td class="vn">9</td><td>나태</td><td>행동 Diligence</td><td class="vg">분배자</td></tr></tbody>
+  </table>
+  </div>
+  <p class="qn2">미덕 층은 <b>상태</b>를 가리키고 🟢 명칭은 <b>기능</b>을 가리킵니다. 코칭·조직 맥락에서는 후자가 실행 가능하지만, 미덕 층이 담고 있던 "무엇을 놓아야 하는가"라는 방향은 약해집니다. 둘을 병기하는 편이 손실이 적습니다.</p>
+</section>
+
+<section>
+  <h2 class="sec">기존 층과의 접속 규칙</h2>
+  <p class="seclead">확장안이 별도 모델로 떠 있지 않도록, 날개·화살표·본능·발달 수준과의 관계를 명시합니다. 아래는 제안이며 저자가 달리 정할 수 있습니다.</p>
+  <div class="rules">
+    <article><b>핵심 유형은 하나다</b><p>한 사람에게 🟢·🔴 두 유형이 따로 있는 것이 아니라, <b>같은 유형의 두 엔진</b>이다. 유형 판별은 🔴 층에서 한다.</p></article>
+    <article><b>날개 · 화살표는 🔴 층의 구조를 공유한다</b><p>날개(원주 인접)와 화살표(도형의 변)는 유형에 붙는 것이므로 두 모드에 공통이다. 🟢 모드가 별도의 날개나 화살표를 갖지는 않는다.</p></article>
+    <article><b>본능 하위유형도 공통이다</b><p>자기보존·사회적·성적 서열은 도형과 무관한 독립 차원이므로 두 모드에 그대로 걸린다. 역유형(◆) 개념도 🔴 층에서 유지된다.</p></article>
+    <article><b>발달 수준은 사분면의 대각선이다</b><p>발달 수준을 폐기하는 것이 아니라, 2차원 공간 안의 한 축으로 흡수한다. 나머지 두 칸이 확장분이다.</p></article>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec">사용 순서 — 🔴을 먼저 확정한다</h2>
+  <div class="warn2">
+    <p><b>🟢 층이 그 자체로 방어가 될 수 있습니다.</b> 에니어그램의 효용은 자기가 쓰는 방어에 구체적으로 이름을 붙이는 데서 나옵니다. 모든 유형에 매력적인 쌍둥이를 붙여주면, 사람들은 🟢에서 자기를 찾고 🔴은 건너뜁니다. <i>"나는 비전 제시자입니다"</i>가 <i>"나는 고통을 피해 자극을 쫓습니다"</i>를 직면하지 않는 방법이 되는 것입니다.</p>
+    <p>특히 긍정적 태도 그룹(2·7·9)에게 위험합니다. 이들의 난점이 바로 "자신 안에서 고통스럽거나 부정적인 것을 보기를 원하지 않는" 것이기 때문입니다. <b>모델이 회피를 설명하려다 회피의 도구가 되는 구조</b>입니다.</p>
+    <p>그래서 순서를 고정합니다. <b>① 🔴 층에서 유형과 방어를 확정한다 → ② 🟢은 목표가 아니라 🔴을 통과했을 때 열리는 것으로 제시한다.</b> 🟢을 먼저 보여주면 진단 기능이 무력화됩니다.</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec">원안에서 수정한 것</h2>
+  <div class="wrap">
+  <table class="ftab">
+    <thead><tr><th>항목</th><th>원안</th><th>수정</th><th>이유</th></tr></thead>
+    <tbody><tr><td><b>가슴중심 기저 정서</b></td><td class="was">자긍심(Pride)</td><td><b>진정성</b>(Authenticity)</td><td class="why">교만·자긍심은 이미 2번의 격정이며, 심리학적으로도 자긍심은 흔히 수치심의 <b>방어</b>다. 수치심의 대응물은 자기 가치감·진정성이다.</td></tr><tr><td><b>인지·내면 🟢 명칭</b></td><td class="was">탐구자</td><td><b>통찰가</b></td><td class="why">같은 칸의 🔴 5번이 탐구자(The Investigator)여서 한 칸에서 이름이 중복됐다. 종합가·정련가도 대안이다.</td></tr><tr><td><b>세 번째 열 머리글</b></td><td class="was">수용적 조율 (Harmonized)</td><td><b>조율 · 차단</b> (Modulated)</td><td class="why">Harmonized는 🟢 층만의 읽기였고 🔴 층 셀 내용(회피·마비)과 어긋났다. 두 층에 모두 통하는 중립 명칭으로 바꾸고, 층별 의미를 머리글에 함께 적었다.</td></tr><tr><td><b>③ 영역 명칭</b></td><td class="was">인지·자아 영역</td><td><b>인지·의미</b> 영역</td><td class="why">자아(ego)는 아홉 유형 모두의 구조여서 머리중심 고유 표지가 아니다. 명시한 목적("의미 탐구")에 맞췄다.</td></tr><tr><td><b>두 엔진의 관계</b></td><td class="was">명시 없음</td><td><b>독립된 두 축</b>으로 규정</td><td class="why">연속선이면 리소의 발달 수준을 다시 이름 붙인 것에 그친다. 독립 축으로 두면 발달 수준이 설명하지 못하는 과열·정체 상태를 담을 수 있다.</td></tr></tbody>
+  </table>
+  </div>
+</section>
+
+<footer>
+  <h3>유보 사항</h3>
+  <ul>
+    <li><b>검증되지 않은 확장입니다.</b> 기존 에니어그램조차 아홉 요인 구조를 확인한 동료심사 인자분석이 없습니다. 여기에 아홉 개의 🟢 구성개념을 더한 것이므로, 실증적 지위는 원본보다 약합니다. 자기이해·대화의 공용어로 쓰고 선발·배치 같은 의사결정 근거로는 쓰지 않는 편이 안전합니다.</li>
+    <li><b>BAS/BIS 대응은 유비입니다.</b> 접근·회피 이원 구조가 강화민감성 이론과 형식적으로 닮았다는 뜻이고, 이 매트릭스가 그 이론으로 검증됐다는 뜻은 아닙니다.</li>
+    <li><b>사분면 위치는 자기보고로 정하기 어렵습니다.</b> 특히 회피 축은 방어 대상이므로 과소보고되기 쉽습니다. 타인 관찰이나 행동 지표를 함께 쓰는 편이 낫습니다.</li>
+    <li><b>기저 정서는 중심 단위입니다.</b> 격정(아홉 개)이 아니라 중심 정서(세 개)를 기저로 잡았습니다. 3 × 3 = 9의 구조는 깔끔하지만 아홉 격정의 해상도는 잃습니다. 필요하면 위 미덕 대조표로 보완하십시오.</li>
+    <li><b>출처</b> — 🔴 층의 유형 명칭·집착·중심·방향성은 「에니어그램」 문서와 리소–허드슨 계열, 미덕 층은 이차조 계열, 접근·회피 이원 구조는 제프리 그레이의 강화민감성 이론을 참조했습니다. 🟢 명칭 아홉 개와 사분면 구성은 이 확장안의 창작입니다.</li>
+  </ul>
+</footer>
+
+</body>
+</html>
